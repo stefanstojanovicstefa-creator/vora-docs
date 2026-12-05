@@ -1,0 +1,15 @@
+---
+title: "Route a voice call and review the result"
+description: "Connect a voice agent to a phone number or web embed, then find its call record and the effect of a configured action."
+audience: customer
+keywords: ["voice journey", "inbound call", "voice call follow-up", "phone routing", "call record", "call ended", "telephony"]
+---
+
+Choose the workspace that owns the agent and number. Have an approved test destination before routing a call.
+
+1. **Prepare the agent.** [Create the voice agent](/guides/first-agent), add its [knowledge](/product/knowledge-base/index), and configure any [functions or actions](/product/agents/functions) it needs. Test the greeting, one known answer, and one supported action. If you add a transfer, test the destination separately.
+2. **Choose where callers reach it.** For phone calls, open [Phone numbers](/guides/connect-a-number), choose the inbound-capable number or supported SIP path and check the saved agent assignment. For web voice, use [Deploy & Embed](/product/agents/deploy) and check the installed snippet in a visitor window.
+3. **Check the conversation.** Call from an approved test phone or open the web embed and check the greeting and reply. Open [Voice AI → Calls](/product/agents/calls) in the owner workspace. Match the time, agent and number or channel. Check the available transcript, outcome and recording from that row.
+4. **Check follow-up where configured.** If the agent uses an action to create a contact or appointment, open [CRM or Calendar](/product/crm/follow-ups) and check the result there. If a workflow listens for **Inbound call received**, **Call ended** or **Call missed**, check its [Run history](/product/workflows/run-history) and confirm any effects in the destination.
+
+Use **Calls** for individual call records and [Analytics](/product/analytics/index) for aggregate activity. A call, a booking and a workflow run are separate records. If a follow-up is missing, inspect the action or workflow before retrying the call. To start a separate batch of calls, see [Prepare and review outbound call campaigns](/product/agents/outbound-calls).

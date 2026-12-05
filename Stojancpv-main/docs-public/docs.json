@@ -35,7 +35,7 @@
     {
       "name": "API Reference",
       "icon": "code",
-      "url": "/api"
+      "url": "/developers/first-api-request"
     },
     {
       "name": "Discord",
@@ -57,99 +57,156 @@
             "group": "Welcome",
             "pages": [
               "introduction",
+              "getting-started/quickstart",
               "getting-started/concepts",
-              "getting-started/modes"
+              "getting-started/how-vora-fits-together"
             ]
           },
           {
-            "group": "Quickstart",
+            "group": "Desktop",
             "pages": [
-              "platform/quickstart"
+              "getting-started/workspace-and-desktop",
+              "getting-started/desktop-widgets"
             ]
           },
           {
-            "group": "Help",
+            "group": "Updates",
             "pages": [
-              "platform/faq",
               "changelog"
             ]
           }
         ]
       },
       {
-        "tab": "Platform",
+        "tab": "Product",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Voice Agents",
             "pages": [
-              "platform/index"
+              "product/agents/index",
+              "product/agents/create",
+              "product/agents/configure",
+              "product/agents/test",
+              "product/agents/deploy",
+              "product/agents/calls",
+              "product/agents/outbound-calls",
+              "product/agents/functions"
             ]
           },
           {
-            "group": "Agents",
+            "group": "Operator",
             "pages": [
-              "platform/agents/index",
-              "platform/agents/interview",
-              "platform/agents/url-import",
-              "platform/agents/prompt-mode",
-              "platform/agents/configuration",
-              "platform/agents/testing",
-              "platform/agents/deployment",
-              "platform/agents/versions"
+              "product/operator/index",
+              "product/operator/what-you-can-ask"
+            ]
+          },
+          {
+            "group": "Chatbot",
+            "pages": [
+              "product/chatbot/index",
+              "product/chatbot/channels",
+              "product/chatbot/widget",
+              "product/chatbot/test-and-maintain",
+              "product/chatbot/subgraphs"
             ]
           },
           {
             "group": "Knowledge Base",
             "pages": [
-              "platform/knowledge-base/index",
-              "platform/knowledge-base/documents",
-              "platform/knowledge-base/urls",
-              "platform/knowledge-base/text",
-              "platform/knowledge-base/integrations"
+              "product/knowledge-base/index",
+              "product/knowledge-base/documents",
+              "product/knowledge-base/urls"
+            ]
+          },
+          {
+            "group": "CRM & Pipeline",
+            "pages": [
+              "product/crm/index",
+              "product/crm/contacts",
+              "product/crm/companies",
+              "product/crm/deals",
+              "product/crm/follow-ups",
+              "product/crm/booking-pages",
+              "product/crm/setup"
+            ]
+          },
+          {
+            "group": "Unified Inbox",
+            "pages": [
+              "product/crm/conversations",
+              "product/crm/inbox-settings"
+            ]
+          },
+          {
+            "group": "Lead Finder",
+            "pages": [
+              "product/lead-finder/index",
+              "product/lead-finder/review-and-sources"
+            ]
+          },
+          {
+            "group": "Workflows",
+            "pages": [
+              "product/workflows/index",
+              "product/workflows/run-history"
+            ]
+          },
+          {
+            "group": "Email & Outreach",
+            "pages": [
+              "product/email/index",
+              "product/email/campaigns",
+              "product/email/deliverability"
+            ]
+          },
+          {
+            "group": "Phone Numbers",
+            "pages": [
+              "product/phone-numbers/index"
+            ]
+          },
+          {
+            "group": "Analytics & Reputation",
+            "pages": [
+              "product/analytics/index",
+              "product/analytics/reports",
+              "product/reputation/index"
+            ]
+          },
+          {
+            "group": "Agency & White-label",
+            "pages": [
+              "product/agency/index",
+              "product/agency/sub-accounts",
+              "product/agency/white-label",
+              "product/agency/snapshots",
+              "product/agency/client-finances"
+            ]
+          },
+          {
+            "group": "Workspace & account",
+            "pages": [
+              "product/workspace/administer",
+              "product/workspace/account",
+              "product/workspace/files"
             ]
           },
           {
             "group": "Integrations",
             "pages": [
-              "platform/integrations/index",
-              "platform/integrations/hubspot",
-              "platform/integrations/salesforce",
-              "platform/integrations/google-calendar",
-              "platform/integrations/calendly",
-              "platform/integrations/webhooks"
+              "product/integrations/index"
             ]
           },
           {
-            "group": "Voice & Phone",
+            "group": "Sites",
             "pages": [
-              "platform/voice/index",
-              "platform/phone-numbers/index"
+              "product/sites/index"
             ]
           },
           {
-            "group": "Sessions",
+            "group": "Brands",
             "pages": [
-              "platform/sessions/index",
-              "platform/sessions/transcripts",
-              "platform/sessions/recordings",
-              "platform/sessions/events"
-            ]
-          },
-          {
-            "group": "Analytics & Billing",
-            "pages": [
-              "platform/analytics/index",
-              "platform/billing/index",
-              "platform/billing/plans",
-              "platform/billing/usage"
-            ]
-          },
-          {
-            "group": "Account & Support",
-            "pages": [
-              "platform/account/index",
-              "platform/support/index",
-              "platform/support/troubleshooting"
+              "product/brands/index"
             ]
           }
         ]
@@ -158,194 +215,71 @@
         "tab": "Developers",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Vora API",
             "pages": [
-              "developers/index",
-              "developers/authentication"
-            ]
-          },
-          {
-            "group": "Quickstarts",
-            "pages": [
-              "developers/quickstarts/index",
-              "developers/quickstarts/javascript",
-              "developers/quickstarts/python",
-              "developers/quickstarts/curl"
-            ]
-          },
-          {
-            "group": "Concepts",
-            "pages": [
-              "developers/concepts/agents",
-              "developers/concepts/sessions",
-              "developers/concepts/providers",
-              "developers/concepts/functions",
-              "developers/concepts/knowledge-base",
-              "developers/concepts/deployments"
-            ]
-          },
-          {
-            "group": "Build",
-            "pages": [
-              "developers/webhooks",
-              "developers/error-handling",
-              "developers/analytics"
-            ]
-          },
-          {
-            "group": "SDKs",
-            "pages": [
-              "sdks/index",
-              "sdks/javascript/index",
-              "sdks/javascript/agents",
-              "sdks/javascript/sessions",
-              "sdks/javascript/voice",
-              "sdks/python/index",
-              "sdks/python/agents",
-              "sdks/python/sessions",
-              "sdks/livekit/index",
-              "sdks/livekit/react",
-              "sdks/livekit/react-native"
-            ]
-          },
-          {
-            "group": "Command Center",
-            "pages": [
-              "advanced/command-center/index",
-              "advanced/command-center/brain-tab",
-              "advanced/command-center/voice-tab",
-              "advanced/command-center/ears-tab",
-              "advanced/command-center/functions-tab",
-              "advanced/command-center/knowledge-tab",
-              "advanced/command-center/advanced-tab",
-              "advanced/command-center/deploy-tab",
-              "advanced/command-center/analytics-tab",
-              "advanced/command-center/testing-tab"
-            ]
-          },
-          {
-            "group": "Advanced",
-            "pages": [
-              "advanced/api-keys",
-              "advanced/custom-functions",
-              "advanced/webhooks",
-              "advanced/monitoring"
+              "developers/first-api-request",
+              "developers/credentials",
+              "developers/event-notifications",
+              "developers/connect-an-external-app",
+              "developers/assistant-access"
             ]
           }
         ]
       },
       {
-        "tab": "API Reference",
+        "tab": "Pricing & Credits",
         "groups": [
           {
-            "group": "Overview",
+            "group": "How pricing works",
             "pages": [
-              "api/index",
-              "api/authentication",
-              "api/errors",
-              "api/rate-limits",
-              "api/pagination"
-            ]
-          },
-          {
-            "group": "Agents",
-            "pages": [
-              "api/agents/index",
-              "api/agents/create",
-              "api/agents/get",
-              "api/agents/update",
-              "api/agents/delete",
-              "api/agents/deploy"
-            ]
-          },
-          {
-            "group": "Sessions",
-            "pages": [
-              "api/sessions/index",
-              "api/sessions/create",
-              "api/sessions/get",
-              "api/sessions/transcripts"
-            ]
-          },
-          {
-            "group": "Knowledge Base",
-            "pages": [
-              "api/knowledge-base/index",
-              "api/knowledge-base/documents",
-              "api/knowledge-base/search"
-            ]
-          },
-          {
-            "group": "Functions",
-            "pages": [
-              "api/functions/index",
-              "api/functions/create",
-              "api/functions/templates"
-            ]
-          },
-          {
-            "group": "Webhooks",
-            "pages": [
-              "api/webhooks/index",
-              "api/webhooks/events"
+              "pricing/index",
+              "pricing/credits",
+              "pricing/plans",
+              "pricing/estimate",
+              "pricing/workspace-billing"
             ]
           }
         ]
       },
       {
-        "tab": "Providers",
+        "tab": "Guides",
         "groups": [
           {
-            "group": "Overview",
+            "group": "How-tos",
             "pages": [
-              "providers/index"
+              "guides/first-agent",
+              "guides/first-chatbot",
+              "guides/find-leads",
+              "guides/connect-a-number",
+              "guides/build-a-workflow"
             ]
           },
           {
-            "group": "Speech-to-Text (STT)",
+            "group": "Connected workflows",
             "pages": [
-              "providers/stt/index",
-              "providers/stt/deepgram",
-              "providers/stt/google",
-              "providers/stt/assemblyai"
+              "guides/configure-a-workspace",
+              "guides/voice-call-to-follow-up",
+              "guides/chatbot-to-team-inbox",
+              "guides/form-to-crm",
+              "guides/lead-to-outreach",
+              "guides/book-and-follow-up",
+              "guides/workflow-across-apps",
+              "guides/set-up-client-workspace",
+              "guides/trace-activity-and-usage",
+              "guides/knowledge-and-workspace-files"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "tab": "Help",
+        "groups": [
           {
-            "group": "Text-to-Speech (TTS)",
+            "group": "Support",
             "pages": [
-              "providers/tts/index",
-              "providers/tts/elevenlabs",
-              "providers/tts/google",
-              "providers/tts/cartesia"
-            ]
-          },
-          {
-            "group": "Language Models (LLM)",
-            "pages": [
-              "providers/llm/index",
-              "providers/llm/google",
-              "providers/llm/openai",
-              "providers/llm/anthropic",
-              "providers/llm/groq",
-              "providers/llm/mistral",
-              "providers/llm/cohere",
-              "providers/llm/perplexity",
-              "providers/llm/ai21"
-            ]
-          },
-          {
-            "group": "Language Support",
-            "pages": [
-              "languages/index",
-              "languages/arabic",
-              "languages/hindi",
-              "languages/bengali",
-              "languages/indonesian",
-              "languages/vietnamese",
-              "languages/tagalog",
-              "languages/malay",
-              "languages/thai",
-              "languages/english-indian"
+              "help/index",
+              "help/troubleshooting",
+              "help/contact"
             ]
           }
         ]
@@ -367,5 +301,199 @@
     "github": "https://github.com/voicevora",
     "twitter": "https://twitter.com/voravai",
     "discord": "https://discord.gg/vora"
-  }
+  },
+  "redirects": [
+    {
+      "source": "/getting-started/modes",
+      "destination": "/getting-started/workspace-and-desktop"
+    },
+    {
+      "source": "/platform/quickstart",
+      "destination": "/getting-started/quickstart"
+    },
+    {
+      "source": "/platform/faq",
+      "destination": "/help/index"
+    },
+    {
+      "source": "/platform/index",
+      "destination": "/getting-started/how-vora-fits-together"
+    },
+    {
+      "source": "/platform/agents/index",
+      "destination": "/product/agents/index"
+    },
+    {
+      "source": "/platform/agents/interview",
+      "destination": "/product/agents/create"
+    },
+    {
+      "source": "/platform/agents/url-import",
+      "destination": "/product/agents/create"
+    },
+    {
+      "source": "/platform/agents/prompt-mode",
+      "destination": "/product/agents/create"
+    },
+    {
+      "source": "/platform/agents/configuration",
+      "destination": "/product/agents/configure"
+    },
+    {
+      "source": "/platform/agents/testing",
+      "destination": "/product/agents/test"
+    },
+    {
+      "source": "/platform/agents/deployment",
+      "destination": "/product/agents/deploy"
+    },
+    {
+      "source": "/platform/knowledge-base/index",
+      "destination": "/product/knowledge-base/index"
+    },
+    {
+      "source": "/platform/knowledge-base/documents",
+      "destination": "/product/knowledge-base/documents"
+    },
+    {
+      "source": "/platform/knowledge-base/urls",
+      "destination": "/product/knowledge-base/urls"
+    },
+    {
+      "source": "/platform/knowledge-base/text",
+      "destination": "/product/knowledge-base/index"
+    },
+    {
+      "source": "/platform/integrations/index",
+      "destination": "/product/integrations/index"
+    },
+    {
+      "source": "/platform/integrations/google-calendar",
+      "destination": "/guides/book-and-follow-up"
+    },
+    {
+      "source": "/platform/voice/index",
+      "destination": "/product/agents/index"
+    },
+    {
+      "source": "/platform/phone-numbers/index",
+      "destination": "/product/phone-numbers/index"
+    },
+    {
+      "source": "/platform/sessions/index",
+      "destination": "/product/agents/calls"
+    },
+    {
+      "source": "/platform/sessions/transcripts",
+      "destination": "/product/agents/calls"
+    },
+    {
+      "source": "/platform/sessions/recordings",
+      "destination": "/product/agents/calls"
+    },
+    {
+      "source": "/platform/analytics/index",
+      "destination": "/product/analytics/index"
+    },
+    {
+      "source": "/platform/billing/index",
+      "destination": "/pricing/index"
+    },
+    {
+      "source": "/platform/billing/plans",
+      "destination": "/pricing/plans"
+    },
+    {
+      "source": "/platform/billing/usage",
+      "destination": "/pricing/workspace-billing"
+    },
+    {
+      "source": "/platform/account/index",
+      "destination": "/product/workspace/account"
+    },
+    {
+      "source": "/platform/support/index",
+      "destination": "/help/contact"
+    },
+    {
+      "source": "/platform/support/troubleshooting",
+      "destination": "/help/troubleshooting"
+    },
+    {
+      "source": "/developers/index",
+      "destination": "/developers/connect-an-external-app"
+    },
+    {
+      "source": "/developers/authentication",
+      "destination": "/developers/credentials"
+    },
+    {
+      "source": "/developers/quickstarts/index",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/developers/quickstarts/curl",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/developers/concepts/agents",
+      "destination": "/product/agents/index"
+    },
+    {
+      "source": "/developers/concepts/functions",
+      "destination": "/product/agents/functions"
+    },
+    {
+      "source": "/developers/concepts/knowledge-base",
+      "destination": "/product/knowledge-base/index"
+    },
+    {
+      "source": "/developers/concepts/deployments",
+      "destination": "/product/agents/deploy"
+    },
+    {
+      "source": "/developers/error-handling",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/developers/analytics",
+      "destination": "/product/analytics/reports"
+    },
+    {
+      "source": "/advanced/api-keys",
+      "destination": "/developers/credentials"
+    },
+    {
+      "source": "/advanced/custom-functions",
+      "destination": "/product/agents/functions"
+    },
+    {
+      "source": "/advanced/flow-studio",
+      "destination": "/guides/workflow-across-apps"
+    },
+    {
+      "source": "/api/index",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/api/authentication",
+      "destination": "/developers/credentials"
+    },
+    {
+      "source": "/api/errors",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/api/pagination",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/api/rate-limits",
+      "destination": "/developers/first-api-request"
+    },
+    {
+      "source": "/api/knowledge-base/index",
+      "destination": "/product/knowledge-base/index"
+    }
+  ]
 }

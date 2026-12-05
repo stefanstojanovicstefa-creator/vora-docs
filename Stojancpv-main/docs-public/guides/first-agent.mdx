@@ -1,0 +1,68 @@
+---
+title: "Build your first voice agent"
+description: "Build a voice agent, check its knowledge and listening language, then test it before assigning a number."
+audience: customer
+---
+
+Use this guide when your agent needs to answer from your business information. For a first draft with a single test question, follow the [Quickstart](/getting-started/quickstart).
+
+<Note>
+  New to the platform? Skim [Core concepts](/getting-started/concepts) first so the terms below (agent, knowledge base, actions) are familiar.
+</Note>
+
+## Before you start
+
+<Card title="What you need" icon="circle-check">
+  You need a workspace where you can create agents. Have one source and one question with a known answer ready.
+</Card>
+
+## Build it
+
+<Steps>
+  <Step title="Choose how to create the agent">
+    Open **Voice AI → Agents** and start a new voice agent. Choose **Just talk** for a guided conversation, **From a website** to start with a URL, or **Assemble** to enter your greeting and instructions. **Flow Studio** opens the flow-building path. If you see **From a template**, you can start with a preset.
+
+    For website creation, review the draft and the sources Vora actually imported. A saved agent can still have sources waiting to finish processing.
+  </Step>
+
+  <Step title="Give it knowledge">
+    Attach a [knowledge base](/product/knowledge-base/index) to the intended agent. Open its source list and check that the document or web page containing your answer has finished processing.
+
+    You can [add documents](/product/knowledge-base/documents) (PDFs, docs, text) or [import from URLs](/product/knowledge-base/urls). If you created the agent by URL import, a starter knowledge base is already attached.
+  </Step>
+
+  <Step title="Set language, voice, and behavior">
+    In the voice agent’s settings, check the listening language, select a voice and review its instructions. Save your changes.
+  </Step>
+
+  <Step title="Test it in your browser">
+    Open the [test view](/product/agents/test). Ask your prepared question in the selected language. Listen to the answer and compare it with the source. If it is wrong, check the source status and instructions, then repeat the same question.
+  </Step>
+
+  <Step title="Put it on a phone number">
+    When the test behaves as expected, review the agent’s go-live checks and [connect a phone number](/guides/connect-a-number). Place a test call to confirm the saved assignment.
+  </Step>
+</Steps>
+
+<Tip>
+  Phone-number rental and AI conversation usage are separate. Check the rental quote and the workspace’s [usage details](/pricing/credits).
+</Tip>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Configure your agent" icon="sliders" href="/product/agents/configure">
+    Fine-tune voice, language, and instructions.
+  </Card>
+  <Card title="Add knowledge" icon="book" href="/product/knowledge-base/index">
+    Ground answers in your real facts.
+  </Card>
+  <Card title="Connect a number" icon="phone" href="/guides/connect-a-number">
+    Route real calls to your agent.
+  </Card>
+  <Card title="Build a chatbot too" icon="messages" href="/guides/first-chatbot">
+    Reuse the same knowledge on the web and messaging.
+  </Card>
+</CardGroup>
+
+Next, [route a voice call and review the result](/guides/voice-call-to-follow-up).

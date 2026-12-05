@@ -1,0 +1,87 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the most common issues with Vora voice agents, chatbots, phone numbers, workflows, and credits."
+audience: support
+---
+
+Choose the symptom below. When a check fails, note the workspace, affected item and time so you can include them in a [support ticket](/help/contact).
+
+## Voice agents
+
+<AccordionGroup>
+  <Accordion title="My agent gives wrong or vague answers" icon="comment-dots">
+    Open the agent’s knowledge sources. Check that the source with the expected answer is attached and ready. Test a question answered directly by that source and compare the result with the original document.
+  </Accordion>
+  <Accordion title="My agent answers in the wrong language" icon="language">
+    Open the voice agent’s settings, check its listening language and review any language instructions. Save changes and repeat one test in the intended language.
+  </Accordion>
+  <Accordion title="Call quality is poor or the agent talks over the caller" icon="waveform">
+    Run a browser test and a test call with the same phrase. Note which path has the problem and the call time so support can identify the affected session.
+  </Accordion>
+</AccordionGroup>
+
+## Phone numbers
+
+<AccordionGroup>
+  <Accordion title="Calls to my number don't reach the agent" icon="phone-slash">
+    In [Phone numbers](/product/phone-numbers/index), reopen the owned number and check its saved agent assignment. Confirm it supports inbound calls and the agent is ready to take them. For a SIP number, check the inbound route at your carrier.
+  </Accordion>
+  <Accordion title="I want to keep my existing business number" icon="phone">
+    You can bring your own number instead of using a Vora-provided one. Follow [Connect a phone number](/guides/connect-a-number) and choose the "bring your own" option.
+  </Accordion>
+</AccordionGroup>
+
+## Chatbot
+
+<AccordionGroup>
+  <Accordion title="The chat widget doesn't appear on my site" icon="window">
+    Check the bot’s publish status, then open **Channels → Edit widget** and check its saved configuration. Compare the [JavaScript snippet](/product/chatbot/widget) with the installation on your published site. Open it in a visitor window and send a test message.
+  </Accordion>
+  <Accordion title="The bot answers questions but doesn't capture leads" icon="user-plus">
+    Review the bot’s instructions and the configured action that collects contact details. Test the conversation with a sample contact, then check the resulting CRM record.
+  </Accordion>
+  <Accordion title="WhatsApp messages do not reach the chatbot" icon="share-nodes">
+    On the bot’s [Channels](/product/chatbot/channels) page, check the binding and its status. Open Messaging to verify the intended business number, then send a message from another account.
+  </Accordion>
+</AccordionGroup>
+
+## Lead Finder & CRM
+
+<AccordionGroup>
+  <Accordion title="A search returns few or no results" icon="magnifying-glass">
+    Broaden your search in [Lead Finder](/product/lead-finder/index): widen the location, loosen the category, or use simpler terms. Very narrow niches in small areas naturally return short lists.
+  </Accordion>
+  <Accordion title="A company lookup returned no contact details" icon="address-card">
+    Check which operation ran and its result. A business-email lookup may find no address. Deep enrichment is billed on success. Lead discovery is a separate operation. See [Find leads](/guides/find-leads).
+  </Accordion>
+</AccordionGroup>
+
+## Workflows
+
+<AccordionGroup>
+  <Accordion title="My workflow didn't run" icon="diagram-project">
+    Confirm the workflow is **enabled**, that its **trigger** actually fired (create a test record that matches it), and that no **condition** on a step quietly skipped it. Re-run with a test record and watch each step in [Workflows](/product/workflows/index).
+  </Accordion>
+  <Accordion title="A step ran but the data was empty" icon="brackets-curly">
+    Each step can only use data produced by the trigger and earlier steps. Make sure the field you're referencing exists at that point in the flow — for example, don't email a contact before the step that has their email address.
+  </Accordion>
+</AccordionGroup>
+
+## Credits & billing
+
+<AccordionGroup>
+  <Accordion title="My credits ran out mid-month" icon="wallet">
+    Open the wallet for the affected workspace. Check the balance and recent transactions before choosing a top-up or reviewing your plan.
+  </Accordion>
+  <Accordion title="I don't understand what a charge was for" icon="receipt">
+    Find the transaction in the workspace wallet and compare its date, unit and operation with [Credits](/pricing/credits). Include the transaction reference in a ticket if you need a billing review.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+<Card title="Contact support" icon="life-ring" href="/help/contact">
+  Open [Support → New ticket](/help/contact) and include the affected item, time and what you already checked.
+</Card>
+
+For an issue spanning more than one screen, see [How Vora fits together](/getting-started/how-vora-fits-together) to find the source and expected destination.

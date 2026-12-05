@@ -1,0 +1,27 @@
+---
+title: "Test and maintain a chatbot"
+description: "Check a chatbot's answers, inspect saved tests and verify the version you expect visitors to use."
+audience: customer
+keywords: ["chatbot test studio", "test suite", "test case", "bot draft", "chat widget", "chatbot run"]
+---
+
+Start in **Chatbots** and open the bot you want to check. Confirm you are in the workspace that owns the bot. Test changes in the editor before checking the published widget.
+
+## Check one answer
+
+1. Open the bot's preview or testing panel. Ask a question your knowledge source answers and check the reply against that source.
+2. Ask a question the source does not cover. Check how the bot handles uncertainty or hands off the conversation.
+3. If the answer is wrong, review the instructions and confirm the relevant [knowledge source](/product/knowledge-base/index) has finished processing. Repeat the same question after you save the change.
+4. If the bot calls a [function](/product/agents/functions), use a harmless example and check the recorded result where available.
+
+## Inspect a saved suite
+
+Open **Chatbots → Test studio** (or the **Tests** tab) and select the suite for that bot. Check its cases, expected answers and latest run. Use **New suite** or the run action where enabled. Select the bot intentionally if the studio lists several. Watch for a completed result before interpreting a score. Unavailable run history, a pending run and a failed case describe different situations.
+
+## Check reusable actions
+
+If your workspace offers **Chatbots → Functions**, open the relevant tool or code function. Check its configuration and use the available attachment controls in the bot editor. [Define and test a function](/product/agents/functions) explains the function's version and result checks. For a reusable group of flow steps, use [Subgraphs](/product/chatbot/subgraphs) where enabled and test the calling flow against its selected revision.
+
+## Test what a visitor sees
+
+Open **Widgets**, find the intended bot and check the saved [widget configuration](/product/chatbot/widget). If you have published changes, use a visitor window on the target site to check an actual reply. See [Chatbot channels](/product/chatbot/channels) to check an assigned messaging connection separately.

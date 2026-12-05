@@ -1,0 +1,28 @@
+---
+title: "Connect a trigger to an action across apps"
+description: "Use a Vora event to start a workflow, map the resulting record and confirm the change in the destination."
+audience: customer
+keywords: ["cross app workflows", "form submitted add tag", "scored survey", "workflow trigger", "CRM action", "event mapping", "run history", "email replied", "booking confirmed", "CRM stage changed"]
+---
+
+A workflow needs three things to act across apps. The source must produce an event, the workflow must match it, and the destination action needs the right record and access.
+
+| Source event | What to check before connecting an action |
+| --- | --- |
+| **Form submitted** | Use a supported [hosted form or chatbot lead capture](/guides/form-to-crm). Inspect the event data and linked contact in the test. For a [scored survey](/product/sites/index#score-a-survey), check the score and band. |
+| **Lead captured**, **Lead found** or **Demo agent built** | Check whether the source captured a contact, found a business through a sourcing step or finished building a demo agent. Find the corresponding [lead or demo run](/product/lead-finder/review-and-sources). |
+| **CRM contact updated** or **CRM stage changed** | Make a test contact update or stage move and check the affected [contact](/product/crm/contacts) or [deal](/product/crm/deals). |
+| **Inbound call received**, **Call ended** or **Call missed** | Choose the timing or outcome you need, then confirm the call in [Voice AI → Calls](/product/agents/calls). |
+| **Appointment booked**, **Booking confirmed** or **Appointment completed** | Check your booking source and event timing before using it for a [review request](/guides/book-and-follow-up). |
+| **Email replied**, **Email opened** or **Email link clicked** | Use a supported [Outreach campaign](/product/email/campaigns). Check the matched reply in Inbox or the engagement recorded with tracking enabled. |
+| **Chatbot goal reached** | Exercise the configured goal in a supported [chatbot test conversation](/product/chatbot/test-and-maintain) and check the event recorded for it. |
+| **Payment received** or **Payment failed** | Use a supported [payment connection](/product/integrations/index) and its test environment. Check the provider event and the workflow run. |
+
+## Tag a contact from a test form
+
+1. Where the tools are enabled, start a [workflow](/guides/build-a-workflow) with **Form submitted**. Choose a test form or limit the trigger to your test data using the filters offered by the builder.
+2. Add **Add Tag**. Set **Applies to** to **Contact** and enter your test tag in **Tag**. Under **Record id**, map the trigger's contact ID. For an entry step named `trigger` with a `contactId` field, use `{{ steps.trigger.contactId }}`. Check the value on a test record before applying the workflow to customer data.
+3. Run the supported test flow or trigger it once from that form in a test workspace. Open **Run history** and find the run by workflow and time. Check the trigger input and the action's result.
+4. Reopen the [CRM contact](/product/crm/contacts) and confirm the saved tag. If the action was simulated in Test mode, check the capture and use a separate approved test for the saved change.
+
+If a workflow calls a [reusable subgraph](/product/chatbot/subgraphs), verify its input mapping and result in a test run. If no run appears, check the source event, filters and workflow activation. If the run appears but the record does not change, inspect the step and [connection](/product/integrations/index) before running it again. For actions that send information, verify the result in the receiving tool. [Review workflow runs and failures](/product/workflows/run-history).

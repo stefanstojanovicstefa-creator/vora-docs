@@ -1,0 +1,63 @@
+---
+title: "Agency & White-label"
+description: "Manage client workspaces, apply agency branding and find client billing tools for your plan."
+audience: customer
+---
+
+import { PLANS } from '/snippets/pricing.mdx';
+
+Open **Agency** to manage your client workspaces. Select a client before changing their setup, branding or billing.
+
+## Client setup
+
+<CardGroup cols={2}>
+  <Card title="Sub-accounts" icon="users" href="/product/agency/sub-accounts">
+    A clean, isolated workspace per client, managed from one place.
+  </Card>
+  <Card title="White-label" icon="palette" href="/product/agency/white-label">
+    Manage the workspace appearance and portal domain.
+  </Card>
+</CardGroup>
+
+## Which plan includes what?
+
+Growth includes client workspaces, full white-label branding and SSO. Agency adds reselling and client rebilling. Enterprise supports custom commercial terms. Your role also determines which settings you can change.
+
+<table>
+  <thead>
+    <tr><th>Plan</th><th>Price</th><th>Included credits</th><th>Best for</th></tr>
+  </thead>
+  <tbody>
+    {PLANS.map((row) => (
+      <tr key={row.plan}>
+        <td>{row.plan}</td>
+        <td>{row.price}</td>
+        <td>{row.credits}</td>
+        <td>{row.for}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  See [Plans](/pricing/plans) for entitlements and [Credits](/pricing/credits) for how the wallet works.
+</Note>
+
+## How agencies use Vora
+
+<Steps>
+  <Step title="Set up your brand">
+    Open Brand and review the appearance and domain settings. See [White-label](/product/agency/white-label).
+  </Step>
+  <Step title="Create a workspace per client">
+    Open or create the [sub-account](/product/agency/sub-accounts) for the client. Confirm its name before inviting teammates.
+  </Step>
+  <Step title="Build once, deploy per client">
+    Review [snapshots](/product/agency/snapshots) where available. Check the target client’s setup after any changes.
+  </Step>
+  <Step title="Bill your way">
+    If your plan includes rebilling, open the client’s Plan & billing view and check the assigned plan. Read [agency revenue and client billing](/product/agency/client-finances) in the scope that matches your question.
+  </Step>
+</Steps>
+
+Follow [Set up and verify a client workspace](/guides/set-up-client-workspace) to connect branding, access, agents, providers and reporting.

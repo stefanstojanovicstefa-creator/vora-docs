@@ -1,0 +1,85 @@
+---
+title: "Email & Outreach"
+description: "Connect a sending account, prepare an audience and review campaign results in Outreach."
+audience: customer
+---
+
+Open **Outreach** to prepare an audience, draft a campaign and review sends and replies. Use **Sending accounts** to check which mailbox will send the campaign.
+
+## Connect your own mailbox
+
+You send from **your own** email account, not a shared Vora address. That keeps
+replies in your inbox and your sender identity intact.
+
+<Steps>
+  <Step title="Add a mailbox">
+    Open **Sending accounts** and connect the mailbox you intend to use. Check its connection state before choosing it for a send.
+  </Step>
+  <Step title="Set your sending identity">
+    Confirm the from-name and address recipients will see.
+  </Step>
+  <Step title="Verify domain authentication">
+    Make sure your domain's sending records are in place so mailboxes trust your
+    mail. See [Deliverability](/product/email/deliverability).
+  </Step>
+</Steps>
+
+<Tip>
+  Connect more than one mailbox to spread volume across senders. Sending steadily
+  from several warmed accounts protects reputation far better than blasting from
+  one.
+</Tip>
+
+## Warm up before you send
+
+A new sending account may need time to build a reputation. Select the mailbox in **Sending accounts** and inspect its warmup and pacing status. A disconnected provider or unknown status needs attention before sending.
+
+<Warning>
+  Don't skip warmup on a fresh domain or mailbox. Sending at full volume on day one
+  is the fastest way to land in spam and damage your sender reputation.
+</Warning>
+
+## Review your audience
+
+Check for missing addresses, unsubscribes, suppression entries and previous bounces before enrolling a list.
+
+<Note>
+  A published business email from Lead Finder is a contact detail. Confirm the address and that the recipient is eligible for this campaign.
+</Note>
+
+## Run a campaign
+
+<Steps>
+  <Step title="Pick your audience">
+    Open **Audiences** and review the contacts you intend to enroll.
+  </Step>
+  <Step title="Write your sequence">
+    Compose the first email and any follow-ups. Use merge fields to personalize
+    with each contact's name, company, and custom data.
+  </Step>
+  <Step title="Set the cadence">
+    Set the delay between steps. Check the selected mailbox’s daily sending limit in **Sending accounts**.
+  </Step>
+  <Step title="Launch and track">
+    Check **To approve** for campaigns awaiting review. After launch, use the results to inspect replies and bounces. Open and click counts depend on tracking. Open **Replies** to read the [inbox thread](/product/crm/conversations).
+  </Step>
+</Steps>
+
+## It's all connected
+
+<CardGroup cols={2}>
+  <Card title="Source the list" icon="magnifying-glass" href="/product/lead-finder/index">
+    Review the companies and contact details you want to save.
+  </Card>
+  <Card title="Automate the sequence" icon="gear" href="/product/workflows/index">
+    Trigger, pause, and branch outreach with Workflows.
+  </Card>
+  <Card title="Handle replies" icon="inbox" href="/product/crm/conversations">
+    Review customer replies from connected mailboxes.
+  </Card>
+  <Card title="Protect the inbox" icon="shield" href="/product/email/deliverability">
+    Keep authentication and reputation healthy so mail gets delivered.
+  </Card>
+</CardGroup>
+
+When your sender and audience are ready, see [Prepare and review outreach campaigns](/product/email/campaigns).

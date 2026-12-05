@@ -1,0 +1,62 @@
+---
+title: "Knowledge Base"
+description: "Add documents, text and web pages to a knowledge base, check processing and test an answer."
+audience: customer
+keywords: ["knowledge base", "grounding", "rag", "documents", "accuracy", "hallucination"]
+---
+
+Use a knowledge base for facts that change, such as opening hours, returns policies and product specifications. Attach it to the agent that should use it.
+
+## Why grounding matters
+
+A short question with a known answer is a good check on a new source. For example, after uploading a returns policy, ask the agent how long a customer has to request a return.
+
+<CardGroup cols={2}>
+  <Card title="Accurate answers" icon="circle-check">
+    Check that the agent gives the hours or policy stated in the source.
+  </Card>
+  <Card title="Fewer hallucinations" icon="shield-halved">
+    Test a question your sources do not answer. Adjust the agent’s instructions if it should ask for clarification or offer a handoff.
+  </Card>
+  <Card title="Connected agents" icon="share-nodes">
+    Check which knowledge base each agent uses before editing a shared source.
+  </Card>
+  <Card title="Refresh a source" icon="rotate">
+    Refresh or replace the source after a change, then repeat your test question.
+  </Card>
+</CardGroup>
+
+## What you can add
+
+<CardGroup cols={2}>
+  <Card title="Documents" icon="file-lines" href="/product/knowledge-base/documents">
+    Upload files you already have — guides, policies, price sheets, FAQs — and Vora turns them into searchable knowledge.
+  </Card>
+  <Card title="URLs" icon="link" href="/product/knowledge-base/urls">
+    Import a page or crawl linked pages. Check the results after the import.
+  </Card>
+</CardGroup>
+
+## How it works
+
+<Steps>
+  <Step title="Add your content">
+    [Upload documents](/product/knowledge-base/documents), [add web pages](/product/knowledge-base/urls) or enter text in the selected knowledge base.
+  </Step>
+  <Step title="Vora indexes it">
+    Wait for processing to complete. If an import fails, inspect the source and retry it before testing answers.
+  </Step>
+  <Step title="Agents answer from it">
+    Ask the connected agent a specific question answered by the source. Compare its answer with the original document.
+  </Step>
+</Steps>
+
+<Note>
+  Ingestion and storage are separate usage items. See [Documents](/product/knowledge-base/documents) for file limits and [Pricing & Credits](/pricing/credits) for billing.
+</Note>
+
+<Tip>
+  Keep content focused and factual. Short, clear pages and documents ground the AI better than long marketing copy.
+</Tip>
+
+See [Use workspace files and agent knowledge together](/guides/knowledge-and-workspace-files) for how to use the intended file version and check the agent's answer.

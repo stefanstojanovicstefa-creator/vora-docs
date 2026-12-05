@@ -1,0 +1,88 @@
+---
+title: "Lead Finder"
+description: "Search for companies, look up a business email and save selected results to CRM."
+audience: customer
+---
+
+import { LEAD_FINDER_PRICES } from '/snippets/pricing.mdx';
+
+Open **Lead Generation → Find leads** to search for companies by business type and location. Each result shows the public details Vora found. A company can appear even when its email or phone is missing.
+
+## How it works
+
+<Steps>
+  <Step title="Describe your target">
+    Enter a business type and location, such as dental clinics in Austin.
+  </Step>
+  <Step title="Vora finds matches">
+    Vora searches across public business listings and the open web and returns a
+    list of companies that fit, with names, websites, phone numbers, and
+    addresses.
+  </Step>
+  <Step title="Enrich the ones you want">
+    Use the email lookup to look for a published business address, or run research for additional details. A decision maker appears only when one is found.
+  </Step>
+  <Step title="Push to your CRM">
+    Select results and choose **Add to CRM**. Each needs an email address or phone number. Review the confirmation, then check which contacts were added or matched.
+  </Step>
+</Steps>
+
+## Find, then enrich
+
+Lead Finder works in two layers so you spend only where it counts:
+
+- **Find** — a broad search that returns businesses matching your criteria with
+  their public basics (name, website, phone, address, category).
+- **Enrich** — research the selected companies. A result can contain a decision maker or other useful context. A phone shown on a business listing is its published number.
+
+## Usage
+
+Review the action and any estimated usage before confirming research or a CRM import. A listed rate does not mean a dedicated mobile-reveal control is available in Find leads.
+
+<table>
+  <thead>
+    <tr><th>What you get</th><th>Cost</th><th>Billed</th></tr>
+  </thead>
+  <tbody>
+    {LEAD_FINDER_PRICES.map((row) => (
+      <tr key={row.item}>
+        <td>{row.item}</td>
+        <td>{row.price}</td>
+        <td>{row.when}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  Prices are drawn in credits from your unified wallet (1 credit = $0.01). See
+  [Pricing & Credits](/pricing/index) for how credits and top-ups work.
+</Note>
+
+## From lead to revenue
+
+Lead Finder is the front of the loop that ties the whole platform together:
+
+<CardGroup cols={2}>
+  <Card title="Enrich & organize" icon="user-plus" href="/product/crm/contacts">
+    Find the saved company contacts in CRM.
+  </Card>
+  <Card title="Reach out" icon="paper-plane" href="/product/email/index">
+    Prepare an audience and choose a connected sending account.
+  </Card>
+  <Card title="Call them" icon="phone" href="/product/agents/index">
+    Hand a list to a voice agent for outbound calls at scale.
+  </Card>
+  <Card title="Automate the follow-up" icon="gear" href="/product/workflows/index">
+    Choose a lead event and configure its follow-up action.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Start with a tightly-scoped search and enrich only your best matches. It keeps
+  lists clean and spend efficient — you can always widen the search later.
+</Tip>
+
+For leads already captured through a configured source, see [Review captured leads and lead sources](/product/lead-finder/review-and-sources).
+
+Use [Take a lead from search to an outreach reply](/guides/lead-to-outreach) to follow a verified contact from CRM through campaign results and the inbox.

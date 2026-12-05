@@ -1,0 +1,67 @@
+---
+title: "Upload Documents"
+description: "Turn files you already have — guides, policies, price sheets, FAQs — into searchable knowledge your agents answer from."
+audience: customer
+keywords: ["upload documents", "knowledge base files", "pdf", "docx", "ingest", "kb documents"]
+---
+
+import { UNIT_PRICES } from '/snippets/pricing.mdx';
+
+Documents are the quickest way to teach your agents. Upload the files you already keep — a policy PDF, a price sheet, a product guide, an FAQ — and Vora reads each one into your [knowledge base](/product/knowledge-base/index), where your [voice agents](/product/agents/index) and [chatbot](/product/chatbot/index) can answer from it.
+
+## Upload a document
+
+<Steps>
+  <Step title="Open the knowledge base">
+    In **Voice AI → Knowledge**, select the knowledge base your agent uses. Open its file-upload control. If it is unavailable, check your workspace selection and permissions.
+  </Step>
+  <Step title="Select your files">
+    Choose TXT, MD, JSON, PDF or DOCX files. Each file can be up to **10 MiB**. For a longer document, split it at meaningful section breaks.
+  </Step>
+  <Step title="Let Vora process them">
+    Wait for the source to finish processing. On failure, check the file type and size, correct the source and retry.
+  </Step>
+  <Step title="Confirm it's ready">
+    Reopen the source list and confirm the document is ready. [Test your agent](/product/agents/test) with a question the document answers.
+  </Step>
+</Steps>
+
+## What it costs
+
+Adding a document and storing it are separate usage items. Check storage and usage in your workspace when planning a large import.
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.filter((u) => u.item.toLowerCase().includes('knowledge')).map((u) => (
+      <tr key={u.item}><td>{u.item}</td><td>{u.price}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  See [Pricing & Credits](/pricing/credits) for how ingestion and capacity are accounted for.
+</Note>
+
+## Best practices
+
+<CardGroup cols={2}>
+  <Card title="One topic per document" icon="scissors">
+    Focused documents retrieve better than a single giant file covering everything.
+  </Card>
+  <Card title="Keep it current" icon="rotate">
+    Replace or refresh a document after a policy change, then ask about the changed passage.
+  </Card>
+  <Card title="Prefer clean text" icon="file-lines">
+    Text-based files read better than scanned images. Clear headings and lists help the AI find the right passage.
+  </Card>
+  <Card title="Test after adding" icon="vial">
+    After a big upload, [test the agent](/product/agents/test) with real questions to confirm the new knowledge is being used.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Prefer content that lives on your website? [Add it by URL](/product/knowledge-base/urls) instead, and Vora will read it straight from the page.
+</Tip>

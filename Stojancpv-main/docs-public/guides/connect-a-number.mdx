@@ -1,0 +1,68 @@
+---
+title: "Connect a phone number"
+description: "Get a Vora phone number or bring your own, assign it to a voice agent, and start taking real calls."
+audience: customer
+---
+
+To take a real call, you need a voice agent and a number that can receive inbound calls. Start with a number you own, rent one through Vora, or connect a carrier through SIP.
+
+<Note>
+  This guide assumes you've already [built a voice agent](/guides/first-agent). If not, do that first — you'll assign the number to it in the last step.
+</Note>
+
+## Connect it
+
+<Steps>
+  <Step title="Open Phone Numbers">
+    In **Voice AI**, open **Phone numbers**. Check the workspace and look in the owned-number list first.
+  </Step>
+
+  <Step title="Use an owned number or review a rental quote">
+    Choose an owned number that supports your use. For a new rental, use the signed-in organization workspace, search available inventory, review the quote and confirm the purchase. Wait for the number to appear in the list. If you are using an existing carrier, follow the SIP path below.
+  </Step>
+
+  <Step title="Assign the number to an agent">
+    In the owned-number list, select the number and choose the voice agent that should answer. Save, then reopen the number and check the assignment.
+  </Step>
+
+  <Step title="Check the intended use">
+    Confirm the number supports inbound calls. For outbound use, check the number’s outbound capability and the caller number selected in your outbound setup.
+  </Step>
+
+  <Step title="Place a test call">
+    Call the number from your phone and have a real conversation. Confirm the agent greets correctly, answers from its [knowledge base](/product/knowledge-base/index), and hands off cleanly when it should.
+  </Step>
+</Steps>
+
+<Tip>
+  The number quote covers rental. Inbound carrier allowance and AI conversation usage are separate. See [Credits](/pricing/credits).
+</Tip>
+
+## Use your carrier’s SIP trunk
+
+If your provider supports SIP, open the trunk or carrier connection settings for your workspace. Use the routing details shown there to configure your carrier. Confirm the inbound route with a test call to the business number.
+
+## Troubleshooting
+
+<Warning>
+  Check the saved agent assignment in **Phone numbers**, the agent’s live status and the number’s inbound capability. For a SIP number, also check routing at the carrier. Include the number and test-call time in a [support ticket](/help/contact) if it still fails.
+</Warning>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Deploy your agent" icon="rocket" href="/product/agents/deploy">
+    Take the agent live before routing calls.
+  </Card>
+  <Card title="Review call analytics" icon="chart-simple" href="/product/analytics/index">
+    See call volume, outcomes, and quality.
+  </Card>
+  <Card title="Review the number setup" icon="phone" href="/product/phone-numbers/index">
+    Check ownership, routing and rental details.
+  </Card>
+  <Card title="Automate call outcomes" icon="diagram-project" href="/guides/build-a-workflow">
+    Turn a call into a task or a deal.
+  </Card>
+</CardGroup>
+
+After verifying the assignment, [find the resulting call and follow-up](/guides/voice-call-to-follow-up).

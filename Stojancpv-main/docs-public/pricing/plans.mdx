@@ -1,0 +1,71 @@
+---
+title: "Plans"
+description: "The four Vora plans in depth — who each is for, and what business capabilities they unlock."
+audience: customer
+---
+
+import { PLANS } from "/snippets/pricing.mdx";
+
+Choose a plan based on the capacity, workspace management and billing tools your business needs. Use the table for the plan overview and the sections below to compare entitlements.
+
+<table>
+  <thead>
+    <tr><th>Plan</th><th>Price</th><th>Included credits</th><th>Best for</th></tr>
+  </thead>
+  <tbody>
+    {PLANS.map((p) => (
+      <tr key={p.plan}>
+        <td>{p.plan}</td>
+        <td>{p.price}</td>
+        <td>{p.credits}</td>
+        <td>{p.for}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Pay-as-you-go
+
+Top up a credit wallet as needed. Pay-as-you-go has a single workspace allowance, a concurrent-line limit and no full white-label or client rebilling entitlement.
+
+**Choose this if:** you're evaluating Vora or using it for a single business and want zero monthly commitment.
+
+## Growth
+
+Growth includes monthly credits, full white-label branding and client workspaces.
+
+**You get:**
+- A monthly bundle of included credits.
+- Full white-label, SSO, up to 10 sub-accounts and 10 concurrent lines.
+
+**Choose Growth** if you manage your own brand or client workspaces and do not need reseller billing.
+
+## Agency
+
+Everything in Growth, with a larger monthly credit bundle and the tools to **resell Vora to your clients**. This is the plan for automation agencies and consultants who manage multiple customers.
+
+**You get:**
+- A larger monthly bundle of included credits.
+- **Client workspaces** with a higher concurrent-line allowance than Growth.
+- **Reselling and rebilling** to package the service and bill clients under your agency.
+
+**Choose this if:** you serve multiple clients and want to run each in its own workspace and bill them yourself.
+
+## Enterprise
+
+Custom pricing built around per-client scale, volume credit commitments, and a formal SLA. Enterprise is for larger operators who need dedicated terms, security review, and support guarantees.
+
+**You get:**
+- Custom credit volume and pricing.
+- SLA and dedicated support.
+- Terms tailored to per-client scale.
+
+**Choose this if:** you're operating at scale and need custom commercial terms and an SLA. [Talk to us](/help/contact) to scope it.
+
+<Note>
+  Compare your workspace’s [credit wallet](/pricing/credits) with its plan limits. Monthly credits, capacity, branding and billing tools can differ by plan.
+</Note>
+
+<Tip>
+  Use [Estimate your spend](/pricing/estimate) to model usage. For custom commercial terms, [contact the team](/help/contact).
+</Tip>

@@ -1,0 +1,69 @@
+---
+title: "Add URLs"
+description: "Import a web page or crawl linked pages, inspect the results and refresh your sources when content changes."
+audience: customer
+keywords: ["add url", "crawl website", "knowledge base urls", "web pages", "re-crawl", "sync site"]
+---
+
+import { UNIT_PRICES } from '/snippets/pricing.mdx';
+
+If the content you want your agents to know already lives on your website, you don't have to copy it into a file. Add the URL and Vora reads the page directly into your [knowledge base](/product/knowledge-base/index), where your [voice agents](/product/agents/index) and [chatbot](/product/chatbot/index) can answer from it.
+
+## Add a URL
+
+<Steps>
+  <Step title="Open the knowledge base">
+    In the **Voice AI** app, open **Knowledge**, open a knowledge base and choose **Add source → Add a website**.
+  </Step>
+  <Step title="Paste the page address">
+    Enter the URL of a page you want the agent to learn from — an FAQ, a pricing page, a services page, a policy. Tick **Crawl linked pages** to pull in the pages it links to as well, then click **Add website**.
+  </Step>
+  <Step title="Vora reads the page">
+    When the import completes, review how many pages were processed and how many sources were added. A crawl may find more than one page.
+  </Step>
+  <Step title="Confirm it's ready">
+    Once processing finishes, [test your agent](/product/agents/test) with a question that page answers.
+  </Step>
+</Steps>
+
+<Tip>
+  If you built the agent from a website, check its existing sources before importing the same URL again.
+</Tip>
+
+## Keeping URLs fresh
+
+After a page changes, refresh or re-import the source and check its processing status. Ask a question about the changed passage. Remove sources that no longer apply.
+
+<Note>
+  A first import is a snapshot. If a sync schedule is configured for this knowledge base, check its source URL, interval and next run before relying on it.
+</Note>
+
+## What it costs
+
+URL ingestion and knowledge-base storage are separate usage items. See [Pricing & Credits](/pricing/credits).
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.filter((u) => u.item.toLowerCase().includes('knowledge')).map((u) => (
+      <tr key={u.item}><td>{u.item}</td><td>{u.price}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  Credits for knowledge come out of the same monthly pool as the rest of your usage. See [Pricing & Credits](/pricing/credits) for details.
+</Note>
+
+## Documents or URLs?
+
+<CardGroup cols={2}>
+  <Card title="Use URLs when" icon="link">
+    You maintain the original content on a website and want to import selected pages.
+  </Card>
+  <Card title="Use documents when" icon="file-lines">
+    The content lives in files — PDFs, price sheets, internal guides — that aren't published on a page. [Upload documents](/product/knowledge-base/documents).
+  </Card>
+</CardGroup>

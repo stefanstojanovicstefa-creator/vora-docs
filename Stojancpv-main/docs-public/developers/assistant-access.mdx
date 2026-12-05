@@ -1,0 +1,21 @@
+---
+title: "Connect and manage outside assistant access"
+description: "Authorize a supported assistant through Vora sign-in, inspect its scopes or revoke the connection."
+audience: developer
+keywords: ["outside assistants", "MCP connection", "OAuth grant", "connected apps", "app access", "revoke access", "scopes"]
+---
+
+Some external assistants can connect to Vora over the Model Context Protocol (MCP). Use the setup for a client that supports your Vora connection and OAuth. Vora records the grant against the account that approves it. Review the scopes and the workspace the client will use.
+
+## Authorize an eligible client
+
+1. Open the client and use its Vora connection. If Vora enabled its hosted MCP connection for you and your client supports manual setup, enter `https://mcp.voicevora.com/mcp` as the server address. Sign in on the Vora authorization screen.
+2. Review the client name and requested scopes before approving. If Vora asks you to select a workspace, choose the workspace that owns the work. Return to the client to finish connecting.
+3. Check the grant in Vora. To verify access, use an available read action for a record you can identify in the intended workspace, such as listing available agents. Check the workspace and the returned result.
+
+## Inspect or revoke a grant
+
+- In **Integrations → Developer → Outside assistants**, open the available grant information. Check the client name, scopes, and **Last used** when recorded. An available **Tool reference** describes actions. The client's grant and the workspace's access determine which actions it can use.
+- To remove the grant, open **Agency → Access → App access**, or **Settings → Connected apps** where offered. Choose **Revoke** for the intended client, review the prompt and confirm **Revoke access** or **Disconnect**, depending on the view. Reopen the list to verify it was removed. To use that client again, complete its authorization flow again.
+
+For your own application calling Vora with an API key, use the [public API quickstart](/developers/first-api-request). For a reusable flow published to a workspace subgraph catalog, see [Subgraphs](/product/chatbot/subgraphs).

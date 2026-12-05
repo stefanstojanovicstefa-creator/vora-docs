@@ -1,0 +1,73 @@
+---
+title: "Deliverability"
+description: "Authenticate your domain, protect your sender reputation, and keep your outreach landing in the inbox instead of the spam folder."
+audience: customer
+---
+
+Use the domain health check and your sending-account status together. A passing DNS check confirms the records the provider found. Recipients’ mail providers still decide how to handle each message.
+
+## Authenticate your domain
+
+Check the records for the domain in your From address. SPF, DKIM and DMARC help receiving mail servers authenticate your messages. MX records identify where the domain receives mail.
+
+<Table>
+  | Record | What it proves |
+  | --- | --- |
+  | **SPF** | Which servers are allowed to send for your domain |
+  | **DKIM** | That the message wasn't tampered with and really came from you |
+  | **DMARC** | What to do with mail that fails the checks above, and where to report it |
+</Table>
+
+<Steps>
+  <Step title="Add the records">
+    Get the required records from your sending provider and add them at the host that manages your domain’s DNS.
+  </Step>
+  <Step title="Verify them">
+    Run the domain health check in Vora. Inspect the SPF, DKIM, DMARC and MX results individually. If one is missing, check the record at your DNS host and run the check again.
+  </Step>
+  <Step title="Keep DMARC in place">
+    Leave DMARC active so spoofers can't ride on your domain and drag down your
+    reputation.
+  </Step>
+</Steps>
+
+<Warning>
+  Never send cold outreach from an unauthenticated domain. Without SPF and DKIM in
+  place, most of your mail will be filtered before anyone reads it.
+</Warning>
+
+## Protect your reputation
+
+Your sender reputation is earned by consistent, wanted email:
+
+- **Warmup.** In Sending accounts, select the mailbox and check whether it is enrolled and connected. A missing provider result leaves its health unknown.
+- **Pacing.** Check the mailbox’s daily cap when selecting the audience size and step delays.
+- **Watch your bounce rate.** High bounces tell providers your list is stale.
+  Verify addresses before sending.
+- **Honor unsubscribes.** Make opting out easy and immediate — complaints do more
+  damage than almost anything else.
+
+## Keep your list clean
+
+<Note>
+  Review imported addresses and exclude suppressed, unsubscribed or previously bounced recipients. A domain passing DNS checks says nothing about an individual recipient’s address.
+</Note>
+
+## A quick pre-send checklist
+
+<Steps>
+  <Step title="Domain authenticated">
+    Review the domain health results and investigate missing or failed records.
+  </Step>
+  <Step title="Mailbox warmed">
+    Inspect the selected mailbox’s connection and warmup state.
+  </Step>
+  <Step title="Audience reviewed">
+    Remove known invalid addresses and check suppression before enrolling recipients.
+  </Step>
+  <Step title="Volume paced">
+    Review the daily cap and the delays between campaign steps.
+  </Step>
+</Steps>
+
+After checking the sending account, [review the campaign and follow replies in Unified Inbox](/guides/lead-to-outreach).

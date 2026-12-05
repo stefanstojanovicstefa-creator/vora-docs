@@ -1,0 +1,77 @@
+---
+title: "Find and enrich leads"
+description: "Use Lead Finder to build a targeted list of businesses, enrich their contact details, and push them into your CRM and outreach."
+audience: customer
+---
+
+import { LEAD_FINDER_PRICES } from '/snippets/pricing.mdx';
+
+Find businesses in one market, check what contact details are available, then add the prospects you choose to your CRM.
+
+## Build a list
+
+<Steps>
+  <Step title="Describe who you're looking for">
+    In [Lead Finder](/product/lead-finder/index), open the company search. Enter a business category and location, such as dentists in Bristol.
+  </Step>
+
+  <Step title="Run the search">
+    Run the search and review the matching companies. Check the company name, website and any published contact details before choosing a result.
+  </Step>
+
+  <Step title="Enrich the ones that matter">
+    Use the business-email lookup where available. Check the result for that company. If you need more context, run research or enrichment and review the returned details. An individual decision maker is only available when the lookup finds one.
+  </Step>
+
+  <Step title="Send leads to your CRM">
+    Select the rows you want and choose **Add to CRM**. Review the selection and confirm. Inspect each result for a new or matched contact. A row needs an email address or phone number to qualify.
+  </Step>
+
+  <Step title="Turn leads into action">
+    Open the matching contact in [CRM](/product/crm/contacts). Confirm the contact details before adding it to an [outreach audience](/product/email/index).
+  </Step>
+</Steps>
+
+## What it costs
+
+Lead Finder uses your shared credit wallet. The base per-unit costs:
+
+<table>
+  <thead>
+    <tr>
+      <th>What you use</th>
+      <th>Approximate cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    {LEAD_FINDER_PRICES.map((row) => (
+      <tr key={row.item}>
+        <td>{row.item}</td>
+        <td>{row.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  The table describes metered operations. The actions available on an individual result depend on the details Vora found. See [Credits](/pricing/credits).
+</Note>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Work your pipeline" icon="chart-line" href="/product/crm/deals">
+    Track leads through your deal stages.
+  </Card>
+  <Card title="Run outreach" icon="envelope" href="/product/email/index">
+    Email your new list at scale.
+  </Card>
+  <Card title="Automate follow-up" icon="diagram-project" href="/guides/build-a-workflow">
+    Trigger actions when a lead arrives.
+  </Card>
+  <Card title="Protect deliverability" icon="shield-check" href="/product/email/deliverability">
+    Keep your outreach landing in inboxes.
+  </Card>
+</CardGroup>
+
+Next, [take the contact from CRM to an outreach reply](/guides/lead-to-outreach).

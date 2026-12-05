@@ -1,0 +1,36 @@
+---
+title: "Connect and troubleshoot integrations"
+description: "Find apps, mailboxes, calendars and messaging connections, and check their status in Vora."
+audience: customer
+keywords: ["connections", "connected apps", "mailboxes", "calendars", "messaging", "connection health", "reconnect"]
+---
+
+Select the workspace that will use the connection, then open **Integrations**. The workspace and your permissions determine the options you see.
+
+| Where to look | What you manage there |
+| --- | --- |
+| **All** | Search the catalogue and find stored connections. Use the connected or attention filters, if shown, to narrow the list. |
+| **Apps** | Connect a tool used by a workflow or agent. Open a connection to see available details, tools and permissions. |
+| **Mailboxes** | Connect or check an email sending account. To use it in a campaign, select it in [Outreach](/product/email/campaigns). |
+| **Calendars** | Link a calendar and check which account is connected before using it for [booking or follow-up](/product/crm/follow-ups). |
+| **Messaging** | Manage the messaging options offered to your workspace. Check [Chatbot channels](/product/chatbot/channels) for the connection assigned to a bot. |
+| **Health** | Find a connection that needs attention, then open its owning screen for the available recovery action. |
+
+## Connect a mailbox and find it again
+
+1. Open **Mailboxes** and choose **Connect mailbox** if it appears. Select a provider offered on that screen, then complete that provider's steps.
+2. Return to **Mailboxes**. Find the address you intended to connect and inspect its status. If you connected under a different workspace, switch to it before retrying.
+3. Open **Outreach → Sending accounts**, when available, and look for that address. Select it in a draft when you are ready to use it. This confirms the sender is available to the draft.
+4. For a delivery check, use an approved test recipient and confirm receipt through your normal sending process.
+
+## When a connection needs attention
+
+Open the connection and check its provider, account and stored status. If the detail view only shows information, return to the provider's category to look for **Connect**, **Reconnect** or another available action. Resolve an expired grant by authorizing the intended account again where the provider offers that step. Reopen the connection and repeat the affected task.
+
+Before disconnecting, check which agents or workflows use the connection. Open [API keys and provider credentials](/developers/credentials) if the provider asks for a credential. Use [Event notifications](/developers/event-notifications) to inspect available webhook subscriptions and delivery logs.
+
+## Review developer tools
+
+In the **Developer** view, use **Service keys** to inspect the key metadata shown to your role. **Vora API** links to the [API quickstart and reference](/developers/first-api-request). **Event notifications** shows available subscriptions and logs. **Outside assistants** lists saved connections and access details where available. See [Connect and manage outside assistant access](/developers/assistant-access) for authorization and revocation. If **Make a connector** offers validation, check the selected version and any findings before relying on it. A structural check covers the definition. Test provider execution separately.
+
+For workspace setup, see [Configure a workspace for your team](/guides/configure-a-workspace). For API, agent and webhook use cases, see [Connect an external app to Vora](/developers/connect-an-external-app).

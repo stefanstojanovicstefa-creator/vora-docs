@@ -1,0 +1,53 @@
+---
+title: "Chat Widget"
+description: "Install the Vora chat widget on a site that supports the embed, then test a visitor reply."
+audience: customer
+keywords: ["chat widget", "embed", "install chatbot", "website chat", "widget customization"]
+---
+
+The chat widget is a floating chat button you add to your website. Visitors click it to talk to your [chatbot](/product/chatbot/index) in text, and the bot answers from your [knowledge base](/product/knowledge-base/index) — no engineering required beyond pasting one snippet.
+
+## Install the widget
+
+<Steps>
+  <Step title="Copy the embed snippet">
+    Open the bot’s **Channels** section and choose **Edit widget** for website chat. In the widget’s embed settings, select **JavaScript** and copy the generated snippet when it is available.
+  </Step>
+  <Step title="Paste it into your site">
+    Add the snippet to a test page using your site’s custom HTML or script field. Keep the agent identifier in the snippet so the page opens the intended bot.
+  </Step>
+  <Step title="Publish and test">
+    Publish the page and open it in a fresh browser session. Open the launcher, ask a question from the bot’s knowledge and check that a reply appears.
+  </Step>
+</Steps>
+
+<Note>
+  The chat widget is for text conversations. If you want visitors to *talk* to an agent by voice on your site, use the [voice widget](/product/agents/deploy#embed-on-your-website) instead.
+</Note>
+
+## Customize it
+
+Open the widget’s appearance settings to change how the launcher and conversation look. Save your changes and reload your test page to check them.
+
+<CardGroup cols={2}>
+  <Card title="Appearance" icon="palette">
+    Set the accent color, button icon, and position (which corner it sits in).
+  </Card>
+  <Card title="Greeting" icon="hand-wave">
+    Choose the opening message and any suggested questions shown when the widget opens.
+  </Card>
+  <Card title="Preview" icon="eye">
+    Compare the saved widget on a narrow screen and on a desktop before rolling it out.
+  </Card>
+  <Card title="Handover" icon="clock">
+    Open the bot’s handover settings to review its hours, time zone and away message when those settings are configured.
+  </Card>
+</CardGroup>
+
+<Tip>
+    Choose suggested questions a visitor can answer with one click, such as “What are your opening hours?”
+</Tip>
+
+## Where conversations go
+
+Open **Chatbots → Conversations** to inspect a bot conversation. When a visitor requests a human, check **Unified Inbox → Handoffs** for the thread. [Working a handoff](/product/crm/conversations).

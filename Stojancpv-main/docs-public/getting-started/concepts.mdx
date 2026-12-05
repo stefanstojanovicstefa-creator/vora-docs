@@ -1,185 +1,64 @@
 ---
-title: Core Concepts
-description: Understand the key building blocks of the Vora platform
+title: "Core Concepts"
+description: "Learn where to build agents, find customer conversations, manage knowledge and check workspace usage."
+audience: customer
 ---
 
-# Core Concepts
+import { PLANS } from '/snippets/pricing.mdx';
 
-Before building your first voice agent, here are the key concepts you'll work with.
+Use this glossary when choosing where to start in your workspace.
 
----
+## Agent
 
-## Agents
+A **voice agent** handles spoken conversations. A **chatbot** answers written messages through its configured channels. Each agent has its own instructions. You can give it knowledge sources and actions, then test how it handles a customer question.
 
-An **Agent** is a voice AI assistant that can handle phone calls, web chats, or in-app voice interactions. Each agent has:
+## Forge
 
-<Tabs>
-  <Tab title="Simple">
-    - **Personality** - What the agent sounds like and how it behaves
-    - **Knowledge** - Documents and information the agent can reference
-    - **Voice** - The voice it speaks with
-    - **Language** - What language(s) it speaks
-    - **Greeting** - The first thing it says to callers
-  </Tab>
-  <Tab title="Advanced">
-    - **System Prompt** - Instructions that define agent behavior
-    - **LLM Provider** - The AI model powering responses (Gemini, GPT-4, Claude, etc.)
-    - **STT Provider** - Speech-to-text engine (Deepgram, Google, AssemblyAI)
-    - **TTS Provider** - Text-to-speech voice (ElevenLabs, Google)
-    - **Knowledge Base** - RAG-powered document retrieval
-    - **Functions** - Custom tool calls the agent can execute
-    - **Deployment Config** - Phone numbers, web embeds, SIP trunks
-  </Tab>
-</Tabs>
+**Forge** helps you draft an agent from a description of your business. Review the draft, check its knowledge sources and test a customer question before using the agent with customers.
 
----
+## Operator and Help
 
-## Voice Pipeline
-
-Every voice conversation flows through a pipeline:
-
-<Tabs>
-  <Tab title="Simple">
-    ```
-    Caller speaks → Vora understands → AI thinks → Vora responds
-    ```
-
-    It happens in real-time with sub-500ms latency. The caller has a natural conversation - they can interrupt, ask follow-ups, and the agent responds naturally.
-  </Tab>
-  <Tab title="Advanced">
-    ```
-    Audio In → STT (Deepgram/Google) → LLM (Gemini/GPT-4) → TTS (ElevenLabs/Google) → Audio Out
-                                          ↕
-                                    Knowledge Base (RAG)
-                                          ↕
-                                    Functions (Tool Calls)
-    ```
-
-    The pipeline processes audio in real-time using WebRTC via LiveKit:
-    1. **STT** transcribes caller speech with streaming recognition
-    2. **LLM** processes the transcript with conversation history and RAG context
-    3. **TTS** converts the response to natural speech with streaming output
-    4. **Barge-in** detection allows callers to interrupt mid-response
-
-    Each provider in the pipeline can be independently configured per agent.
-  </Tab>
-</Tabs>
-
----
+Open [Operator](/product/operator/index) to ask how Vora works or request an action in the selected workspace. Open **Help** to browse guides. For an issue the support team needs to investigate, go to **Support → New ticket**.
 
 ## Knowledge Base
 
-The Knowledge Base lets your agent answer questions using your own documents.
+A **knowledge base** holds documents, web pages and text an agent can search when answering questions. If you update a policy or price sheet, refresh the relevant source and test a question about the change.
 
-<Tabs>
-  <Tab title="Simple">
-    Upload files (PDF, DOCX, TXT) or paste URLs, and your agent can reference that information during conversations. Think of it as giving your agent a manual to study.
-  </Tab>
-  <Tab title="Advanced">
-    The Knowledge Base uses RAG (Retrieval-Augmented Generation):
-    1. Documents are chunked and embedded using vector embeddings
-    2. During conversations, relevant chunks are retrieved based on semantic similarity
-    3. Retrieved context is injected into the LLM prompt
-    4. The agent generates responses grounded in your documents
+## Actions
 
-    Supported sources: PDF, DOCX, TXT, Markdown, URLs (auto-crawled), and direct text input.
-  </Tab>
-</Tabs>
+**Actions** are the things an agent can *do* during a conversation, beyond talking. Checking availability and booking an appointment, looking up an order, capturing and saving a lead, creating a contact, sending information, handing off to a human, or kicking off a Workflow are all Actions. They connect your agent to your calendar, CRM, and other tools so a conversation ends in a real outcome — not just an answer.
 
----
+## Unified Inbox
 
-## Sessions
+[Unified Inbox](/product/crm/conversations) brings together supported email, text, chatbot and WhatsApp threads. Open **Voice AI → Calls** for call records. Open **Support → My tickets** for requests you’ve sent to Vora.
 
-A **Session** is a single conversation between a caller and an agent.
+## Credits
 
-<Tabs>
-  <Tab title="Simple">
-    Each phone call or web chat creates a session. You can review sessions to see:
-    - Full conversation transcript
-    - Call duration and outcome
-    - Recording playback
-  </Tab>
-  <Tab title="Advanced">
-    Sessions track the full lifecycle of a conversation:
-    - **Transcript** - Timestamped speaker-labeled text
-    - **Events** - Connection, disconnection, function calls, transfers
-    - **Recordings** - Full audio recording (when enabled)
-    - **Metadata** - Duration, cost, tokens used, provider latency
-    - **Analytics** - Sentiment, topic classification, success metrics
-  </Tab>
-</Tabs>
+Credits pay for metered work in your workspace, including voice, chat, workflows and lead enrichment. Your plan also determines capacity and access to business features such as client workspaces, branding and rebilling.
 
----
+<table>
+  <thead>
+    <tr>
+      <th>Plan</th>
+      <th>Price</th>
+      <th>Included</th>
+      <th>Best for</th>
+    </tr>
+  </thead>
+  <tbody>
+    {PLANS.map((p) => (
+      <tr key={p.plan}>
+        <td>{p.plan}</td>
+        <td>{p.price}</td>
+        <td>{p.credits}</td>
+        <td>{p.for}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
-## Functions
+<Note>
+See [Pricing & Credits](/pricing/credits) for usage types and [Plans](/pricing/plans) for plan entitlements.
+</Note>
 
-Functions let your agent take actions during conversations.
-
-<Tabs>
-  <Tab title="Simple">
-    Functions are actions your agent can perform, like:
-    - Booking appointments on Google Calendar
-    - Looking up order status in your CRM
-    - Sending confirmation emails
-    - Transferring to a human agent
-
-    Vora includes built-in functions, or you can connect to external tools.
-  </Tab>
-  <Tab title="Advanced">
-    Functions use the LLM's tool-calling capability:
-    1. Define a function schema (name, description, parameters)
-    2. The LLM decides when to call the function based on conversation context
-    3. Vora executes the function and returns results to the LLM
-    4. The agent incorporates the result into its response
-
-    You can create functions via:
-    - **Built-in functions** - Calendar, CRM, transfer, end call
-    - **Custom functions** - Write code that runs on Vora's sandbox
-    - **Webhook functions** - Call external APIs with defined schemas
-    - **Function templates** - Pre-built templates for common use cases
-  </Tab>
-</Tabs>
-
----
-
-## Deployment
-
-Once your agent is ready, deploy it to receive calls.
-
-<Tabs>
-  <Tab title="Simple">
-    Three ways to deploy:
-    1. **Phone Number** - Get a number or bring your own
-    2. **Web Widget** - Add a voice button to your website
-    3. **Test Call** - Try it from the dashboard first
-
-    Just click Deploy on your agent page to get started.
-  </Tab>
-  <Tab title="Advanced">
-    Deployment options:
-    - **Phone Numbers** - Provisioned via LiveKit/Twilio SIP
-    - **Web Embed** - JavaScript widget with customizable UI
-    - **SIP Trunk** - Connect your existing PBX/phone system
-    - **API** - Programmatically create sessions via REST API
-    - **Mobile SDK** - React Native integration via LiveKit
-
-    Each deployment channel supports:
-    - Custom greeting messages
-    - Webhook notifications for session events
-    - Rate limiting and concurrent session caps
-    - Geographic number selection
-  </Tab>
-</Tabs>
-
----
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/platform/quickstart">
-    Create your first agent in 5 minutes
-  </Card>
-  <Card title="Simple & Advanced Modes" icon="toggle-on" href="/getting-started/modes">
-    Learn about the two interface modes
-  </Card>
-</CardGroup>
+See [How Vora fits together](/getting-started/how-vora-fits-together) for where each tool gets its information and where to check the result.
