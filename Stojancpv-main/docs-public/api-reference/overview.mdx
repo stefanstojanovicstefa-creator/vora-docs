@@ -1,0 +1,54 @@
+---
+title: "Vora API reference"
+sidebarTitle: "Overview"
+description: "Find every public Vora v1 endpoint, its required scope, and request and response examples."
+keywords: ["REST API", "OpenAPI", "authentication", "scopes", "pagination", "rate limits", "idempotency"]
+---
+
+Use the Vora REST API to manage assistants, make outbound calls, provision and assign phone numbers, ingest knowledge, and configure assistant tools. The base URL is `https://api.voicevora.com/v1`.
+
+| Resource | Start here |
+| --- | --- |
+| Assistants | [List assistants](/api-reference/assistants/list-assistants) or [create a draft](/api-reference/assistants/create-assistant). Use the assistant ID to connect other resources to it. |
+| Calls | [List calls](/api-reference/calls/list-calls) or [place an outbound call](/api-reference/calls/create-call). Use the call ID to retrieve details, transcript, recordings, and analytics. |
+| Phone numbers | [Search available numbers](/api-reference/phone-numbers/search-available-phone-numbers), then [provision](/api-reference/phone-numbers/provision-phone-numbers) and [assign](/api-reference/phone-numbers/assign-phone-number) a number. |
+| Knowledge bases | [Create a knowledge base](/api-reference/knowledge-bases/create-knowledge-base) for an assistant, then [ingest a text document](/api-reference/knowledge-bases/create-knowledge-base-file). |
+| Tools | [List tools](/api-reference/tools/list-tools) or [create an HTTP tool](/api-reference/tools/create-tool) for an assistant. |
+
+Use the endpoint pages in the sidebar for fields, scopes, status codes, and examples. See [Connect an external app](/developers/connect-an-external-app) for the corresponding Vora screens and event notification options.
+
+## Authenticate
+
+[Create a scoped Vora API key](/developers/credentials). Send the key in the `Authorization: Bearer <key>` header. `X-API-Key` and `X-Vora-API-Key` also accept the key. Use one authentication header per request.
+
+Each operation lists the scope it requires. The key determines which account or workspace resources are available. Follow the [API quickstart](/developers/first-api-request) to make a read request from a test environment.
+
+## Paginate lists
+
+The assistants, calls, knowledge bases, and knowledge base file lists support `limit` and `offset`. The default limit is 20 and the maximum is 100. Start at offset 0. When `has_more` is true, increase the offset by the number of items returned and repeat the request with the same filters.
+
+Owned phone numbers, tool lists, and call recordings return their results in a single response. Phone number inventory search has its own provider-specific `limit`.
+
+## Retry POST requests
+
+Send a client-generated `Idempotency-Key` of 8 to 255 characters with a POST. For the same logical request, reuse the API key, path, idempotency key, and JSON body. A successful response can be replayed for up to 24 hours and carries `Idempotent-Replayed: true` on replay. A duplicate request that is still running, or the same key reused with a different body, can return HTTP 409. Use a fresh key for a new action.
+
+## Read errors and rate limits
+
+Vora's API error responses contain `error.type`, `error.code`, `error.message`, and `error.request_id`. Some also include `error.param` or `error.details`. Use `error.code` to handle a specific failure and include the request ID when you [contact support](/help/contact).
+
+| Status | What it means |
+| --- | --- |
+| 400 | A field or the request body is invalid. Check the named parameter, if present. |
+| 401 | The key is missing or invalid. Check that you are using the correct environment and an active key. |
+| 403 | The key lacks the required scope, or the action is unavailable to the account. |
+| 404 | The resource is unavailable to the key, or the route is unknown. |
+| 409 | The write conflicts with another request or the current resource state. Check the error code. |
+| 429 | A rate or usage limit was reached. Check the error code and honor `Retry-After` when present. |
+| 500, 502, 503 | The API or a dependency could not complete the request. Check the error code and use backoff for safe retries. |
+
+The per-key request limit defaults to 120 requests per minute and can vary by key. Read `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` to track the current window. `RateLimit-Reset` is the number of seconds until the window resets. Outbound call limits are described on [Place an outbound call](/api-reference/calls/create-call).
+
+## OpenAPI and Swagger
+
+[Download the OpenAPI specification](https://raw.githubusercontent.com/stefanstojanovicstefa-creator/vora-docs/main/Stojancpv-main/docs-public/api-reference/v1-openapi.yaml) for tooling. The API host also serves `GET /v1/openapi.json` for its OpenAPI document and `GET /v1/docs` for Swagger UI. These two reference URLs are available without an API key.

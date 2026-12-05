@@ -35,7 +35,7 @@
     {
       "name": "API Reference",
       "icon": "code",
-      "url": "/developers/first-api-request"
+      "url": "/api-reference/overview"
     },
     {
       "name": "Discord",
@@ -222,6 +222,71 @@
               "developers/event-notifications",
               "developers/connect-an-external-app",
               "developers/assistant-access"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "openapi": "api-reference/v1-openapi.yaml",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "Assistants",
+            "pages": [
+              "GET /assistants",
+              "POST /assistants",
+              "GET /assistants/{id}",
+              "PATCH /assistants/{id}",
+              "DELETE /assistants/{id}"
+            ]
+          },
+          {
+            "group": "Calls",
+            "pages": [
+              "GET /calls",
+              "POST /calls",
+              "GET /calls/{id}",
+              "GET /calls/{id}/transcript",
+              "GET /calls/{id}/recording",
+              "GET /calls/{id}/analytics"
+            ]
+          },
+          {
+            "group": "Phone Numbers",
+            "pages": [
+              "GET /phone-numbers",
+              "POST /phone-numbers",
+              "GET /phone-numbers/available",
+              "GET /phone-numbers/{id}",
+              "DELETE /phone-numbers/{id}",
+              "POST /phone-numbers/{id}/assign",
+              "POST /phone-numbers/{id}/unassign"
+            ]
+          },
+          {
+            "group": "Knowledge Bases",
+            "pages": [
+              "GET /knowledge-bases",
+              "POST /knowledge-bases",
+              "GET /knowledge-bases/{id}",
+              "GET /knowledge-bases/{id}/files",
+              "POST /knowledge-bases/{id}/files"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "GET /tools",
+              "POST /tools",
+              "GET /tools/{id}",
+              "PATCH /tools/{id}",
+              "DELETE /tools/{id}"
             ]
           }
         ]
@@ -453,7 +518,7 @@
     },
     {
       "source": "/developers/error-handling",
-      "destination": "/developers/first-api-request"
+      "destination": "/api-reference/overview"
     },
     {
       "source": "/developers/analytics",
@@ -473,7 +538,7 @@
     },
     {
       "source": "/api/index",
-      "destination": "/developers/first-api-request"
+      "destination": "/api-reference/overview"
     },
     {
       "source": "/api/authentication",
@@ -481,19 +546,92 @@
     },
     {
       "source": "/api/errors",
-      "destination": "/developers/first-api-request"
+      "destination": "/api-reference/overview"
     },
     {
       "source": "/api/pagination",
-      "destination": "/developers/first-api-request"
+      "destination": "/api-reference/overview"
     },
     {
       "source": "/api/rate-limits",
-      "destination": "/developers/first-api-request"
+      "destination": "/api-reference/overview"
     },
     {
       "source": "/api/knowledge-base/index",
       "destination": "/product/knowledge-base/index"
+    },
+    {
+      "source": "/api/agents/index",
+      "destination": "/api-reference/assistants/list-assistants"
+    },
+    {
+      "source": "/api/agents/create",
+      "destination": "/api-reference/assistants/create-assistant"
+    },
+    {
+      "source": "/api/agents/get",
+      "destination": "/api-reference/assistants/retrieve-assistant"
+    },
+    {
+      "source": "/api/agents/update",
+      "destination": "/api-reference/assistants/update-assistant"
+    },
+    {
+      "source": "/api/agents/delete",
+      "destination": "/api-reference/assistants/delete-assistant"
+    },
+    {
+      "source": "/api/agents/deploy",
+      "destination": "/product/agents/deploy"
+    },
+    {
+      "source": "/api/sessions/index",
+      "destination": "/api-reference/calls/list-calls"
+    },
+    {
+      "source": "/api/sessions/create",
+      "destination": "/product/agents/deploy"
+    },
+    {
+      "source": "/api/sessions/get",
+      "destination": "/api-reference/calls/retrieve-call"
+    },
+    {
+      "source": "/api/sessions/transcripts",
+      "destination": "/api-reference/calls/retrieve-call-transcript"
+    },
+    {
+      "source": "/api/knowledge-base/documents",
+      "destination": "/api-reference/knowledge-bases/list-knowledge-base-files"
+    },
+    {
+      "source": "/api/knowledge-base/search",
+      "destination": "/product/knowledge-base/index"
+    },
+    {
+      "source": "/api/functions/index",
+      "destination": "/api-reference/tools/list-tools"
+    },
+    {
+      "source": "/api/functions/create",
+      "destination": "/api-reference/tools/create-tool"
+    },
+    {
+      "source": "/api/functions/templates",
+      "destination": "/product/agents/functions"
+    },
+    {
+      "source": "/api/webhooks/index",
+      "destination": "/developers/event-notifications"
+    },
+    {
+      "source": "/api/webhooks/events",
+      "destination": "/developers/event-notifications"
     }
-  ]
+  ],
+  "api": {
+    "playground": {
+      "display": "simple"
+    }
+  }
 }

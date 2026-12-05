@@ -1,0 +1,3396 @@
+openapi: 3.1.0
+info:
+  title: Vora Public API
+  version: 1.0.0
+  description: Use scoped Vora API keys to manage assistants, calls, phone numbers, knowledge bases, and tools.
+servers:
+  - url: https://api.voicevora.com/v1
+    description: Vora API
+security:
+  - bearerAuth: []
+  - apiKeyHeader: []
+  - voraApiKeyHeader: []
+tags:
+  - name: Assistants
+  - name: Calls
+  - name: Phone Numbers
+  - name: Knowledge Bases
+  - name: Tools
+paths:
+  /assistants:
+    get:
+      operationId: listAssistants
+      tags:
+        - Assistants
+      summary: List assistants
+      description: >-
+        List assistants for the authenticated account, newest first. Use the type filter to return only voice
+        or chat assistants.
+
+
+        Requires `assistants:read`.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+          example: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip before returning this page.
+          example: 0
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum:
+              - voice
+              - chat
+          description: Filter assistants by type.
+          example: voice
+      responses:
+        "200":
+          description: A list of assistants
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Assistant"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: assistant
+                    id: assistant_example
+                    name: Support assistant
+                    description: null
+                    type: voice
+                    status: DRAFT
+                    model:
+                      pipeline_type: null
+                      llm_provider: null
+                      llm_model: null
+                      stt_provider: null
+                      tts_provider: null
+                      tts_voice: null
+                      realtime_model: null
+                    deployment_url: null
+                    created: 2026-10-01T10:00:00Z
+                    updated: 2026-10-01T10:00:00Z
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/assistants/list-assistants
+    post:
+      operationId: createAssistant
+      tags:
+        - Assistants
+      summary: Create an assistant
+      description: >-
+        Create a voice or chat assistant in DRAFT status. Use the returned ID to update the assistant, attach
+        a knowledge base, or create a tool.
+
+
+        Requires `assistants:write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssistantCreate"
+            example:
+              name: Support assistant
+              type: voice
+              instructions: Answer questions about office hours.
+      responses:
+        "201":
+          description: The created assistant
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assistant"
+              example:
+                object: assistant
+                id: assistant_example
+                name: Support assistant
+                description: null
+                type: voice
+                status: DRAFT
+                model:
+                  pipeline_type: null
+                  llm_provider: null
+                  llm_model: null
+                  stt_provider: null
+                  tts_provider: null
+                  tts_voice: null
+                  realtime_model: null
+                deployment_url: null
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/assistants/create-assistant
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+  /assistants/{id}:
+    get:
+      operationId: retrieveAssistant
+      tags:
+        - Assistants
+      summary: Retrieve an assistant
+      description: >-
+        Retrieve an assistant by ID. The response includes its type, status, model configuration and
+        deployment URL when available.
+
+
+        Requires `assistants:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the assistant.
+          example: assistant_example
+      responses:
+        "200":
+          description: An assistant
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assistant"
+              example:
+                object: assistant
+                id: assistant_example
+                name: Support assistant
+                description: null
+                type: voice
+                status: DRAFT
+                model:
+                  pipeline_type: null
+                  llm_provider: null
+                  llm_model: null
+                  stt_provider: null
+                  tts_provider: null
+                  tts_voice: null
+                  realtime_model: null
+                deployment_url: null
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/assistants/retrieve-assistant
+    patch:
+      operationId: updateAssistant
+      tags:
+        - Assistants
+      summary: Update an assistant
+      description: >-
+        Update an assistant’s name, description, instructions, or status. Include at least one supported
+        field. Omitted fields keep their current values.
+
+
+        Requires `assistants:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the assistant.
+          example: assistant_example
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssistantUpdate"
+            example:
+              status: PAUSED
+      responses:
+        "200":
+          description: The updated assistant
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assistant"
+              example:
+                object: assistant
+                id: assistant_example
+                name: Support assistant
+                description: null
+                type: voice
+                status: PAUSED
+                model:
+                  pipeline_type: null
+                  llm_provider: null
+                  llm_model: null
+                  stt_provider: null
+                  tts_provider: null
+                  tts_voice: null
+                  realtime_model: null
+                deployment_url: null
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/WriteConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/assistants/update-assistant
+    delete:
+      operationId: deleteAssistant
+      tags:
+        - Assistants
+      summary: Delete an assistant
+      description: |-
+        Soft-delete an assistant. Deleted assistants are excluded from public assistant lists and lookups.
+
+        Requires `assistants:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the assistant to delete.
+          example: assistant_example
+      responses:
+        "200":
+          description: Deletion confirmation
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssistantDeletion"
+              example:
+                object: assistant
+                id: assistant_example
+                deleted: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/WriteConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/assistants/delete-assistant
+  /calls:
+    get:
+      operationId: listCalls
+      tags:
+        - Calls
+      summary: List calls
+      description: >-
+        List the account’s calls, newest first. Filter by a stored status such as ENDED to find completed
+        calls.
+
+
+        Requires `calls:read`.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+          example: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip before returning this page.
+          example: 0
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - CONNECTING
+              - ACTIVE
+              - ENDED
+              - FAILED
+          description: Stored call status.
+          example: ENDED
+      responses:
+        "200":
+          description: A list of calls
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Call"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: call
+                    id: call_example
+                    status: ENDED
+                    direction: outbound
+                    assistant_id: assistant_example
+                    phone_number: "+12025550142"
+                    session_id: session_example
+                    participant_count: 2
+                    started: 2026-10-01T10:00:00Z
+                    connected: 2026-10-01T10:00:02Z
+                    ended: 2026-10-01T10:00:32Z
+                    end_reason: null
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/list-calls
+    post:
+      operationId: createCall
+      tags:
+        - Calls
+      summary: Place an outbound call
+      description: >-
+        Start an outbound call from an accessible voice assistant. Use the returned call ID to retrieve its
+        status and, once available, transcript, recordings, and analytics. A 201 response means Vora initiated
+        the call.
+
+
+        Requires `calls:write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallCreate"
+            example:
+              assistant_id: assistant_example
+              to: "+12025550142"
+      responses:
+        "201":
+          description: The initiated call
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InitiatedCall"
+              example:
+                object: call
+                id: call_example
+                status: connecting
+                direction: outbound
+                assistant_id: assistant_example
+                phone_number: "+12025550142"
+                room_name: room_example
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          description: The account has insufficient voice minutes. Check error.code for minute_limit_reached.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          description: The API request limit, daily voice limit, or call concurrency limit was reached. Check error.code.
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Retry-After:
+              description: Seconds to wait, when the server supplies an interval.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/create-call
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+  /calls/{id}:
+    get:
+      operationId: retrieveCall
+      tags:
+        - Calls
+      summary: Retrieve a call
+      description: >-
+        Retrieve the latest stored status, timing, and identifiers for one call. Use the call ID for its
+        transcript, recordings, and analytics.
+
+
+        Requires `calls:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the call. Get it from the call response or the calls list.
+          example: call_example
+      responses:
+        "200":
+          description: A call
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Call"
+              example:
+                object: call
+                id: call_example
+                status: ENDED
+                direction: outbound
+                assistant_id: assistant_example
+                phone_number: "+12025550142"
+                session_id: session_example
+                participant_count: 2
+                started: 2026-10-01T10:00:00Z
+                connected: 2026-10-01T10:00:02Z
+                ended: 2026-10-01T10:00:32Z
+                end_reason: null
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/retrieve-call
+  /calls/{id}/transcript:
+    get:
+      operationId: retrieveCallTranscript
+      tags:
+        - Calls
+      summary: Retrieve a call transcript
+      description: >-
+        Get the call’s final transcript segments in one text value, with the speaker on each line. The call
+        needs a session. The text can be empty while final segments are unavailable.
+
+
+        Requires `calls:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the call. Get it from the call response or the calls list.
+          example: call_example
+      responses:
+        "200":
+          description: The full transcript text
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallTranscript"
+              example:
+                object: transcript
+                call_id: call_example
+                session_id: session_example
+                text: |-
+                  assistant: How can I help?
+                  user: What are your office hours?
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/retrieve-call-transcript
+  /calls/{id}/recording:
+    get:
+      operationId: listCallRecordings
+      tags:
+        - Calls
+      summary: List a call's recordings
+      description: >-
+        List recordings associated with the call’s session. A call can have an empty recordings list. Use a
+        recording’s URL when supplied.
+
+
+        Requires `calls:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the call. Get it from the call response or the calls list.
+          example: call_example
+      responses:
+        "200":
+          description: A list of recordings
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CallRecording"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: recording
+                    id: recording_example
+                    session_id: session_example
+                    status: COMPLETED
+                    format: MP3
+                    duration_ms: 30000
+                    size_bytes: 240000
+                    consent_given: true
+                    url: https://example.com/recordings/recording-example.mp3
+                    created: 2026-10-01T10:00:00Z
+                    expires: null
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/list-call-recordings
+  /calls/{id}/analytics:
+    get:
+      operationId: retrieveCallAnalytics
+      tags:
+        - Calls
+      summary: Retrieve call analytics
+      description: >-
+        Get the call’s analytics, including summary metrics, tool calls, interruptions, and sentiment
+        segments. A call without an analytics record returns 404. The example shows selected analytics fields.
+
+
+        Requires `calls:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the call. Get it from the call response or the calls list.
+          example: call_example
+      responses:
+        "200":
+          description: Call analytics
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallAnalytics"
+              example:
+                object: call_analytics
+                call_id: call_example
+                session_id: session_example
+                data:
+                  sessionId: session_example
+                  agentId: assistant_example
+                  overallSentiment: NEUTRAL
+                  sentimentScore: 0
+                  autoSummary: null
+                  functionCalls: []
+                  interruptions: []
+                  sentimentSegments: []
+                  metrics:
+                    totalDuration: 30
+                    waitTime: 2
+                    talkTime: 13
+                    silenceTime: 5
+                    userTalkTime: 10
+                    overallSentiment: NEUTRAL
+                    sentimentScore: 0
+                    avgResponseLatency: 250
+                    maxResponseLatency: 340
+                    minResponseLatency: 160
+                    totalFunctionCalls: 0
+                    successfulFunctionCalls: 0
+                    failedFunctionCalls: 0
+                    functionSuccessRate: 0
+                    interruptionCount: 0
+                    conversationTurns: 2
+                    errorCount: 0
+                    satisfactionScore: null
+                    npsScore: null
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/calls/retrieve-call-analytics
+  /phone-numbers:
+    get:
+      operationId: listPhoneNumbers
+      tags:
+        - Phone Numbers
+      summary: List phone numbers
+      description: >-
+        List numbers in the current account or workspace. Filter by assignment or status. This operation
+        returns the matching set in a single response.
+
+
+        Requires `phone_numbers:read`.
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - ACTIVE
+              - PENDING
+              - RELEASED
+          description: Number status.
+          example: ACTIVE
+        - name: assistant_id
+          in: query
+          schema:
+            type: string
+          description: Filter by the assigned assistant ID.
+          example: assistant_example
+      responses:
+        "200":
+          description: A list of phone numbers
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PhoneNumber"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: phone_number
+                    id: 00000000-0000-4000-8000-000000000142
+                    phone_number: "+12025550142"
+                    country_code: US
+                    area_code: "202"
+                    number_type: LOCAL
+                    status: ACTIVE
+                    capabilities: null
+                    assistant_id: assistant_example
+                    assistant:
+                      id: assistant_example
+                      name: Support assistant
+                    created: 2026-10-01T10:00:00Z
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/list-phone-numbers
+    post:
+      operationId: provisionPhoneNumbers
+      tags:
+        - Phone Numbers
+      summary: Provision phone numbers
+      description: >-
+        Purchase one to ten numbers from available inventory. When you select numbers from a carrier
+        connection, pass that connection ID. Use each returned number ID for assignment or release. For
+        normalized number details, retrieve the number by ID.
+
+
+        Requires `phone_numbers:write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone_numbers:
+                  type: array
+                  items:
+                    type: string
+                    description: Number selected from the inventory search, in E.164 format.
+                  minItems: 1
+                  maxItems: 10
+                assistant_id:
+                  type: string
+                  description: Assistant to assign the provisioned numbers to.
+                connection_id:
+                  type: string
+                  description: Telephony connection to use for provisioning.
+              required:
+                - phone_numbers
+            example:
+              phone_numbers:
+                - "+12025550142"
+              connection_id: connection_example
+      responses:
+        "201":
+          description: Provisioned numbers
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ProvisionedPhoneNumber"
+                required:
+                  - object
+                  - data
+              example:
+                object: list
+                data:
+                  - id: 00000000-0000-4000-8000-000000000142
+                    e164Format: "+12025550142"
+                    countryCode: US
+                    numberType: LOCAL
+                    status: ACTIVE
+                    agentId: null
+                    connectionId: connection_example
+                    provider: telnyx
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/provision-phone-numbers
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+  /phone-numbers/available:
+    get:
+      operationId: searchAvailablePhoneNumbers
+      tags:
+        - Phone Numbers
+      summary: Search available numbers
+      description: >-
+        Search current inventory for numbers that can be purchased. Use the country and optional area code to
+        narrow the search. Availability, capabilities, and prices depend on the selected provider.
+
+
+        Requires `phone_numbers:read`.
+      parameters:
+        - name: country_code
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Two-letter country code, such as US or GB.
+          example: US
+        - name: area_code
+          in: query
+          schema:
+            type: string
+          description: Optional area code supported by the provider.
+          example: "202"
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          description: Maximum number of results to request from the provider.
+          example: 10
+        - name: connection_id
+          in: query
+          description: Telephony connection to search. If omitted, Vora uses an active Telnyx connection when available,
+            with LiveKit inventory as a fallback.
+          example: connection_example
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Available numbers
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/AvailablePhoneNumber"
+                required:
+                  - object
+                  - data
+              example:
+                object: list
+                data:
+                  - phoneNumber: "+12025550142"
+                    provider: telnyx
+                    countryCode: US
+                    connectionId: connection_example
+                    monthlyPrice: null
+                    setupPrice: null
+                    currency: null
+                    billedBy: carrier
+                    requirementsKnown: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/search-available-phone-numbers
+  /phone-numbers/{id}:
+    get:
+      operationId: retrievePhoneNumber
+      tags:
+        - Phone Numbers
+      summary: Retrieve a phone number
+      description: >-
+        Retrieve one number in the current account or workspace using its Vora number ID or E.164 phone
+        number.
+
+
+        Requires `phone_numbers:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Vora number ID or E.164 number.
+          example: 00000000-0000-4000-8000-000000000142
+      responses:
+        "200":
+          description: A phone number
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhoneNumber"
+              example:
+                object: phone_number
+                id: 00000000-0000-4000-8000-000000000142
+                phone_number: "+12025550142"
+                country_code: US
+                area_code: "202"
+                number_type: LOCAL
+                status: ACTIVE
+                capabilities: null
+                assistant_id: assistant_example
+                assistant:
+                  id: assistant_example
+                  name: Support assistant
+                created: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/retrieve-phone-number
+    delete:
+      operationId: releasePhoneNumber
+      tags:
+        - Phone Numbers
+      summary: Release a phone number
+      description: >-
+        Release the number from the workspace and remove its Vora assignment. For a purchased number, this can
+        give it back to the provider. Use unassign to keep the number in the workspace.
+
+
+        Requires `phone_numbers:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Vora phone number ID returned in the numbers list.
+          example: 00000000-0000-4000-8000-000000000142
+      responses:
+        "200":
+          description: Release confirmation
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhoneNumberRelease"
+              example:
+                object: phone_number
+                id: 00000000-0000-4000-8000-000000000142
+                released: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/release-phone-number
+  /phone-numbers/{id}/assign:
+    post:
+      operationId: assignPhoneNumber
+      tags:
+        - Phone Numbers
+      summary: Assign a number to an assistant
+      description: >-
+        Set the assistant that answers inbound calls to an owned phone number. Use the number’s Vora ID in the
+        path and the target assistant’s ID in the body.
+
+
+        Requires `phone_numbers:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Vora phone number ID returned in the numbers list.
+          example: 00000000-0000-4000-8000-000000000142
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                assistant_id:
+                  type: string
+                  description: Assistant to answer inbound calls.
+                  minLength: 1
+              required:
+                - assistant_id
+            example:
+              assistant_id: assistant_example
+      responses:
+        "200":
+          description: The updated number
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhoneNumber"
+              example:
+                object: phone_number
+                id: 00000000-0000-4000-8000-000000000142
+                phone_number: "+12025550142"
+                country_code: US
+                area_code: "202"
+                number_type: LOCAL
+                status: ACTIVE
+                capabilities: null
+                assistant_id: assistant_example
+                assistant:
+                  id: assistant_example
+                  name: Support assistant
+                created: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/assign-phone-number
+  /phone-numbers/{id}/unassign:
+    post:
+      operationId: unassignPhoneNumber
+      tags:
+        - Phone Numbers
+      summary: Unassign a number
+      description: >-
+        Remove the number’s assistant assignment while keeping the number in the workspace. Send the Vora
+        number ID without a request body.
+
+
+        Requires `phone_numbers:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Vora phone number ID returned in the numbers list.
+          example: 00000000-0000-4000-8000-000000000142
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: The updated number
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhoneNumber"
+              example:
+                object: phone_number
+                id: 00000000-0000-4000-8000-000000000142
+                phone_number: "+12025550142"
+                country_code: US
+                area_code: "202"
+                number_type: LOCAL
+                status: ACTIVE
+                capabilities: null
+                assistant_id: null
+                assistant: null
+                created: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/phone-numbers/unassign-phone-number
+  /knowledge-bases:
+    get:
+      operationId: listKnowledgeBases
+      tags:
+        - Knowledge Bases
+      summary: List knowledge bases
+      description: >-
+        List accessible active knowledge bases, newest first. Use a returned ID to retrieve the knowledge base
+        or manage its files.
+
+
+        Requires `knowledge_bases:read`.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+          example: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip before returning this page.
+          example: 0
+      responses:
+        "200":
+          description: A list of knowledge bases
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/KnowledgeBase"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: knowledge_base
+                    id: kb_example
+                    name: Support policies
+                    description: null
+                    assistant_id: assistant_example
+                    total_documents: 0
+                    total_chunks: 0
+                    created: 2026-10-01T10:00:00Z
+                    updated: 2026-10-01T10:00:00Z
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/knowledge-bases/list-knowledge-bases
+    post:
+      operationId: createKnowledgeBase
+      tags:
+        - Knowledge Bases
+      summary: Create a knowledge base
+      description: >-
+        Create an empty knowledge base attached to an assistant. Use the returned ID to ingest extracted text
+        into it.
+
+
+        Requires `knowledge_bases:write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KnowledgeBaseCreate"
+            example:
+              assistant_id: assistant_example
+              name: Support policies
+      responses:
+        "201":
+          description: The created KB
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeBase"
+              example:
+                object: knowledge_base
+                id: kb_example
+                name: Support policies
+                description: null
+                assistant_id: assistant_example
+                total_documents: 0
+                total_chunks: 0
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/knowledge-bases/create-knowledge-base
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+  /knowledge-bases/{id}:
+    get:
+      operationId: retrieveKnowledgeBase
+      tags:
+        - Knowledge Bases
+      summary: Retrieve a knowledge base
+      description: |-
+        Get a knowledge base’s metadata, associated assistant, and document and chunk counts.
+
+        Requires `knowledge_bases:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the knowledge base.
+          example: kb_example
+      responses:
+        "200":
+          description: A knowledge base
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeBase"
+              example:
+                object: knowledge_base
+                id: kb_example
+                name: Support policies
+                description: null
+                assistant_id: assistant_example
+                total_documents: 0
+                total_chunks: 0
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/knowledge-bases/retrieve-knowledge-base
+  /knowledge-bases/{id}/files:
+    get:
+      operationId: listKnowledgeBaseFiles
+      tags:
+        - Knowledge Bases
+      summary: List files in a knowledge base
+      description: >-
+        List document metadata and stored processing status for one knowledge base, newest first. A completed
+        document has status COMPLETED in this list.
+
+
+        Requires `knowledge_bases:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the knowledge base.
+          example: kb_example
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+          example: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip before returning this page.
+          example: 0
+      responses:
+        "200":
+          description: A list of files
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/KnowledgeFile"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: file
+                    id: file_example
+                    filename: office-hours.txt
+                    file_type: text/plain
+                    status: COMPLETED
+                    chunk_count: 1
+                    source_url: null
+                    created: 2026-10-01T10:00:00Z
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/knowledge-bases/list-knowledge-base-files
+    post:
+      operationId: createKnowledgeBaseFile
+      tags:
+        - Knowledge Bases
+      summary: Ingest a text document
+      description: >-
+        Ingest already-extracted text into a knowledge base. Send JSON with a file name and the text. Vora
+        chunks and indexes the content and returns the document ID and counts with status PROCESSED.
+
+
+        Requires `knowledge_bases:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the knowledge base.
+          example: kb_example
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KnowledgeFileCreate"
+            example:
+              filename: office-hours.txt
+              content: Support is open Monday through Friday, 09:00 to 17:00 UTC.
+      responses:
+        "201":
+          description: The ingested file
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessedKnowledgeFile"
+              example:
+                object: file
+                id: file_example
+                filename: office-hours.txt
+                status: PROCESSED
+                chunk_count: 1
+                embedding_count: 1
+                total_tokens: 18
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          $ref: "#/components/responses/UpstreamUnavailable"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/knowledge-bases/create-knowledge-base-file
+  /tools:
+    get:
+      operationId: listTools
+      tags:
+        - Tools
+      summary: List tools for an assistant
+      description: >-
+        List the HTTP tools configured on the specified assistant. Results include the tool IDs, methods,
+        URLs, and configuration metadata.
+
+
+        Requires `tools:read`.
+      parameters:
+        - name: assistant_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Assistant that owns the tool.
+          example: assistant_example
+      responses:
+        "200":
+          description: A list of tools
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  object:
+                    type: string
+                    const: list
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Tool"
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                required:
+                  - object
+                  - data
+                  - has_more
+              example:
+                object: list
+                data:
+                  - object: tool
+                    id: tool_example
+                    assistant_id: assistant_example
+                    name: check_office_hours
+                    description: Look up support office hours.
+                    method: GET
+                    url: https://example.com/office-hours
+                    parameters: {}
+                    auth_type: NONE
+                    is_active: true
+                    created: 2026-10-01T10:00:00Z
+                    updated: 2026-10-01T10:00:00Z
+                has_more: false
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/tools/list-tools
+    post:
+      operationId: createTool
+      tags:
+        - Tools
+      summary: Create a tool
+      description: >-
+        Create an HTTP tool that an assistant can call during a conversation. Supply the assistant ID, tool
+        name, description, HTTP method, and URL.
+
+
+        Requires `tools:write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ToolCreate"
+            example:
+              assistant_id: assistant_example
+              name: check_office_hours
+              description: Look up support office hours.
+              method: GET
+              url: https://example.com/office-hours
+      responses:
+        "201":
+          description: The created tool
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+            Idempotent-Replayed:
+              description: Set to true when returning the result of an earlier POST with the same Idempotency-Key.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tool"
+              example:
+                object: tool
+                id: tool_example
+                assistant_id: assistant_example
+                name: check_office_hours
+                description: Look up support office hours.
+                method: GET
+                url: https://example.com/office-hours
+                parameters: {}
+                auth_type: NONE
+                is_active: true
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/tools/create-tool
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+  /tools/{id}:
+    get:
+      operationId: retrieveTool
+      tags:
+        - Tools
+      summary: Retrieve a tool
+      description: >-
+        Retrieve a tool’s definition on the specified assistant. Use the tool ID in the path and the assistant
+        ID in the query.
+
+
+        Requires `tools:read`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the tool on this assistant.
+          example: tool_example
+        - name: assistant_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Assistant that owns the tool.
+          example: assistant_example
+      responses:
+        "200":
+          description: A tool
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tool"
+              example:
+                object: tool
+                id: tool_example
+                assistant_id: assistant_example
+                name: check_office_hours
+                description: Look up support office hours.
+                method: GET
+                url: https://example.com/office-hours
+                parameters: {}
+                auth_type: NONE
+                is_active: true
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/tools/retrieve-tool
+    patch:
+      operationId: updateTool
+      tags:
+        - Tools
+      summary: Update a tool
+      description: >-
+        Update the HTTP tool configuration on an assistant. Include the assistant ID in the JSON body. Supply
+        the fields to change.
+
+
+        Requires `tools:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the tool on this assistant.
+          example: tool_example
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ToolUpdate"
+            example:
+              assistant_id: assistant_example
+              description: Look up current phone support hours.
+      responses:
+        "200":
+          description: The updated tool
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tool"
+              example:
+                object: tool
+                id: tool_example
+                assistant_id: assistant_example
+                name: check_office_hours
+                description: Look up current phone support hours.
+                method: GET
+                url: https://example.com/office-hours
+                parameters: {}
+                auth_type: NONE
+                is_active: true
+                created: 2026-10-01T10:00:00Z
+                updated: 2026-10-01T10:00:00Z
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/WriteConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/tools/update-tool
+    delete:
+      operationId: deleteTool
+      tags:
+        - Tools
+      summary: Delete a tool
+      description: >-
+        Remove an HTTP tool from an assistant. Provide assistant_id as a query parameter, as shown in the
+        example. A JSON body containing assistant_id is also accepted as an alternative.
+
+
+        Requires `tools:write`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the tool on this assistant.
+          example: tool_example
+        - name: assistant_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Assistant that owns the tool.
+          example: assistant_example
+      responses:
+        "200":
+          description: Deletion confirmation
+          headers:
+            RateLimit-Limit:
+              description: Request allowance for this API key per window.
+              schema:
+                type: integer
+            RateLimit-Remaining:
+              description: Requests remaining in the current window.
+              schema:
+                type: integer
+            RateLimit-Reset:
+              description: Seconds remaining until the current window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ToolDeletion"
+              example:
+                object: tool
+                id: tool_example
+                deleted: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/AuthenticationUnavailable"
+      x-mint:
+        href: /api-reference/tools/delete-tool
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: vora_sk_*
+      description: Send your scoped Vora API key as a Bearer token.
+    apiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    voraApiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-Vora-API-Key
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            type:
+              type: string
+            code:
+              type: string
+            message:
+              type: string
+            param:
+              type: string
+              description: Request field related to the error, when available.
+            request_id:
+              type: string
+              description: Request ID to share with Vora support.
+            details:
+              type: object
+              description: Additional context when the error provides it.
+          required:
+            - type
+            - code
+            - message
+            - request_id
+      required:
+        - error
+    Assistant:
+      type: object
+      properties:
+        object:
+          type: string
+          enum:
+            - assistant
+        id:
+          type: string
+          description: Assistant ID used by calls, knowledge bases, and tools.
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+        type:
+          type: string
+          enum:
+            - voice
+            - chat
+        status:
+          type: string
+        model:
+          type: object
+          properties:
+            pipeline_type:
+              type:
+                - string
+                - "null"
+              description: Configured voice pipeline type.
+            llm_provider:
+              type:
+                - string
+                - "null"
+              description: Language-model provider.
+            llm_model:
+              type:
+                - string
+                - "null"
+              description: Language-model identifier.
+            stt_provider:
+              type:
+                - string
+                - "null"
+              description: Speech-to-text provider.
+            tts_provider:
+              type:
+                - string
+                - "null"
+              description: Text-to-speech provider.
+            tts_voice:
+              type:
+                - string
+                - "null"
+              description: Configured voice identifier.
+            realtime_model:
+              type:
+                - string
+                - "null"
+              description: Realtime model identifier.
+          required:
+            - pipeline_type
+            - llm_provider
+            - llm_model
+            - stt_provider
+            - tts_provider
+            - tts_voice
+            - realtime_model
+        deployment_url:
+          type:
+            - string
+            - "null"
+        created:
+          type: string
+          format: date-time
+        updated:
+          type: string
+          format: date-time
+    AssistantCreate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Name displayed for the assistant.
+        type:
+          type: string
+          enum:
+            - voice
+            - chat
+          default: voice
+          description: Assistant type. Use voice for calling or chat for a chat assistant.
+        description:
+          type: string
+          maxLength: 2000
+          description: Optional description displayed in Vora.
+        instructions:
+          type: string
+          maxLength: 20000
+          description: System instructions for the assistant.
+    AssistantUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Name displayed for the assistant.
+        description:
+          type: string
+          maxLength: 2000
+          description: Optional description displayed in Vora.
+        instructions:
+          type: string
+          maxLength: 20000
+          description: System instructions for the assistant.
+        status:
+          type: string
+          enum:
+            - ACTIVE
+            - DRAFT
+            - PAUSED
+          description: Requested assistant status.
+      minProperties: 1
+    Call:
+      type: object
+      properties:
+        object:
+          type: string
+          enum:
+            - call
+        id:
+          type: string
+          description: Call ID used to retrieve the call and its artifacts.
+        status:
+          type: string
+          enum:
+            - CONNECTING
+            - ACTIVE
+            - ENDED
+            - FAILED
+        direction:
+          type:
+            - string
+            - "null"
+        assistant_id:
+          type:
+            - string
+            - "null"
+        phone_number:
+          type:
+            - string
+            - "null"
+        session_id:
+          type:
+            - string
+            - "null"
+        started:
+          type:
+            - string
+            - "null"
+          format: date-time
+        ended:
+          type:
+            - string
+            - "null"
+          format: date-time
+        end_reason:
+          type:
+            - string
+            - "null"
+        participant_count:
+          type: integer
+          description: Number of participants recorded for this call.
+        connected:
+          type:
+            - string
+            - "null"
+          description: When the call connected, if available.
+          format: date-time
+    CallCreate:
+      type: object
+      required:
+        - assistant_id
+        - to
+      properties:
+        assistant_id:
+          type: string
+          minLength: 1
+          description: ID of the voice assistant that will make the call.
+        to:
+          type: string
+          description: Destination phone number in E.164 format.
+          pattern: ^\+[1-9]\d{6,14}$
+        from_number:
+          type: string
+          description: Caller ID to use when available on the selected connection.
+        from_connection_id:
+          type: string
+          description: ID of the telephony connection to use for the outbound call.
+    PhoneNumber:
+      type: object
+      properties:
+        object:
+          type: string
+          enum:
+            - phone_number
+        id:
+          type: string
+        phone_number:
+          type: string
+        country_code:
+          type:
+            - string
+            - "null"
+        number_type:
+          type:
+            - string
+            - "null"
+        status:
+          type:
+            - string
+            - "null"
+        assistant_id:
+          type:
+            - string
+            - "null"
+        area_code:
+          type:
+            - string
+            - "null"
+        capabilities:
+          description: Provider-supplied capability information, or null.
+        assistant:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        created:
+          type:
+            - string
+            - "null"
+          format: date-time
+    KnowledgeBase:
+      type: object
+      properties:
+        object:
+          type: string
+          enum:
+            - knowledge_base
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+        assistant_id:
+          type:
+            - string
+            - "null"
+        total_documents:
+          type: integer
+        total_chunks:
+          type: integer
+        created:
+          type: string
+          format: date-time
+        updated:
+          type: string
+          format: date-time
+    Tool:
+      type: object
+      properties:
+        object:
+          type: string
+          enum:
+            - tool
+        id:
+          type: string
+        assistant_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        method:
+          type: string
+        url:
+          type: string
+        parameters:
+          type: object
+        is_active:
+          type: boolean
+        auth_type:
+          type: string
+          description: Authentication mode configured for the tool.
+          enum:
+            - NONE
+            - API_KEY
+            - BEARER_TOKEN
+            - BASIC_AUTH
+            - OAUTH2
+        created:
+          type: string
+          format: date-time
+        updated:
+          type: string
+          format: date-time
+    ToolCreate:
+      type: object
+      required:
+        - assistant_id
+        - name
+        - description
+        - method
+        - url
+      properties:
+        assistant_id:
+          type: string
+          minLength: 1
+          description: Assistant that owns the tool.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Name the assistant uses to identify the tool.
+        description:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Explains when the assistant should use the tool.
+        method:
+          type: string
+          enum:
+            - GET
+            - POST
+            - PUT
+            - PATCH
+            - DELETE
+        url:
+          type: string
+          format: uri
+          description: URL the tool calls when invoked by the assistant.
+        parameters:
+          type: object
+          default: {}
+          description: Parameter definitions for the tool.
+        headers:
+          type: object
+          description: Headers sent to the external service.
+        body_template:
+          type: string
+          description: Template for the HTTP request body.
+        auth_type:
+          type: string
+          enum:
+            - NONE
+            - API_KEY
+            - BEARER_TOKEN
+            - BASIC_AUTH
+            - OAUTH2
+          description: Authentication mode for the external service.
+        auth_config:
+          type: object
+          description: Configuration for the selected authentication mode. Keep secret values in their intended
+            credential store.
+        response_mapping:
+          type: object
+          description: Map fields from the external response into the tool result.
+    ToolUpdate:
+      type: object
+      required:
+        - assistant_id
+      properties:
+        assistant_id:
+          type: string
+          minLength: 1
+          description: Assistant that owns the tool.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Name the assistant uses to identify the tool.
+        description:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Explains when the assistant should use the tool.
+        method:
+          type: string
+          enum:
+            - GET
+            - POST
+            - PUT
+            - PATCH
+            - DELETE
+        url:
+          type: string
+          format: uri
+          description: URL the tool calls when invoked by the assistant.
+        parameters:
+          type: object
+          description: Parameter definitions for the tool.
+        headers:
+          type: object
+          description: Headers sent to the external service.
+        body_template:
+          type: string
+          description: Template for the HTTP request body.
+        auth_type:
+          type: string
+          enum:
+            - NONE
+            - API_KEY
+            - BEARER_TOKEN
+            - BASIC_AUTH
+            - OAUTH2
+          description: Authentication mode for the external service.
+        auth_config:
+          type: object
+          description: Configuration for the selected authentication mode. Keep secret values in their intended
+            credential store.
+        response_mapping:
+          type: object
+          description: Map fields from the external response into the tool result.
+    InitiatedCall:
+      type: object
+      properties:
+        object:
+          type: string
+          const: call
+        id:
+          type: string
+          description: Call ID to use with GET /v1/calls/{id}.
+        status:
+          type: string
+          const: connecting
+        direction:
+          type: string
+          const: outbound
+        assistant_id:
+          type: string
+        phone_number:
+          type: string
+          description: Destination in E.164 format.
+        room_name:
+          type: string
+          description: Room name associated with this call.
+      required:
+        - object
+        - id
+        - status
+        - direction
+        - assistant_id
+        - phone_number
+        - room_name
+    CallTranscript:
+      type: object
+      properties:
+        object:
+          type: string
+          const: transcript
+        call_id:
+          type: string
+        session_id:
+          type: string
+        text:
+          type: string
+          description: Final transcript segments in chronological order. The string is empty when no final segments exist.
+      required:
+        - object
+        - call_id
+        - session_id
+        - text
+    CallRecording:
+      type: object
+      properties:
+        object:
+          type: string
+          const: recording
+        id:
+          type: string
+        session_id:
+          type:
+            - string
+            - "null"
+        status:
+          type:
+            - string
+            - "null"
+        format:
+          type:
+            - string
+            - "null"
+        duration_ms:
+          type:
+            - integer
+            - "null"
+          description: Recording duration in milliseconds.
+        size_bytes:
+          type:
+            - integer
+            - "null"
+          description: Recording size in bytes.
+        consent_given:
+          type:
+            - boolean
+            - "null"
+          description: Consent recorded for this recording, when available.
+        url:
+          type:
+            - string
+            - "null"
+          description: HTTP or HTTPS recording URL, when available.
+          format: uri
+        created:
+          type:
+            - string
+            - "null"
+          format: date-time
+        expires:
+          type:
+            - string
+            - "null"
+          format: date-time
+      required:
+        - object
+        - id
+        - session_id
+        - status
+        - format
+        - duration_ms
+        - size_bytes
+        - consent_given
+        - url
+        - created
+        - expires
+    CallAnalytics:
+      type: object
+      properties:
+        object:
+          type: string
+          const: call_analytics
+        call_id:
+          type: string
+        session_id:
+          type: string
+        data:
+          type: object
+          properties:
+            sessionId:
+              type: string
+            agentId:
+              type: string
+            overallSentiment:
+              type: string
+              description: Aggregate sentiment label.
+            sentimentScore:
+              type: number
+              description: Numeric sentiment score.
+            autoSummary:
+              type:
+                - string
+                - "null"
+              description: Generated summary, when available.
+            functionCalls:
+              type: array
+              items:
+                type: object
+                description: A recorded tool call.
+            interruptions:
+              type: array
+              items:
+                type: object
+                description: A recorded interruption.
+            sentimentSegments:
+              type: array
+              items:
+                type: object
+                description: Sentiment for a conversation segment.
+            metrics:
+              type: object
+              properties:
+                totalDuration:
+                  type: integer
+                  description: Total call duration in seconds.
+                waitTime:
+                  type: integer
+                  description: Wait time in seconds.
+                talkTime:
+                  type: integer
+                  description: Talk time in seconds.
+                silenceTime:
+                  type: integer
+                  description: Silence time in seconds.
+                userTalkTime:
+                  type: integer
+                  description: User talk time in seconds.
+                overallSentiment:
+                  type: string
+                  description: Aggregate sentiment label.
+                sentimentScore:
+                  type: number
+                  description: Numeric sentiment score.
+                avgResponseLatency:
+                  type: integer
+                  description: Average response latency in milliseconds.
+                maxResponseLatency:
+                  type: integer
+                  description: Maximum response latency in milliseconds.
+                minResponseLatency:
+                  type: integer
+                  description: Minimum response latency in milliseconds.
+                totalFunctionCalls:
+                  type: integer
+                successfulFunctionCalls:
+                  type: integer
+                failedFunctionCalls:
+                  type: integer
+                functionSuccessRate:
+                  type: number
+                  description: Percentage of tool calls that succeeded, from 0 to 100.
+                interruptionCount:
+                  type: integer
+                conversationTurns:
+                  type: integer
+                errorCount:
+                  type: integer
+                satisfactionScore:
+                  type:
+                    - integer
+                    - "null"
+                  description: Satisfaction score from 1 to 5, when collected.
+                npsScore:
+                  type:
+                    - integer
+                    - "null"
+                  description: Net Promoter Score response from 0 to 10, when collected.
+              required:
+                - totalDuration
+                - waitTime
+                - talkTime
+                - silenceTime
+                - userTalkTime
+                - overallSentiment
+                - sentimentScore
+                - avgResponseLatency
+                - maxResponseLatency
+                - minResponseLatency
+                - totalFunctionCalls
+                - successfulFunctionCalls
+                - failedFunctionCalls
+                - functionSuccessRate
+                - interruptionCount
+                - conversationTurns
+                - errorCount
+                - satisfactionScore
+                - npsScore
+          required:
+            - functionCalls
+            - interruptions
+            - sentimentSegments
+            - metrics
+      required:
+        - object
+        - call_id
+        - session_id
+        - data
+    AvailablePhoneNumber:
+      type: object
+      properties:
+        phoneNumber:
+          type: string
+          description: Available number in E.164 format.
+        provider:
+          type: string
+          description: Telephony provider that supplied the result.
+        countryCode:
+          type:
+            - string
+            - "null"
+        connectionId:
+          type:
+            - string
+            - "null"
+          description: Telephony connection for this result, when present.
+        monthlyPrice:
+          type:
+            - number
+            - "null"
+          description: Monthly price when supplied.
+        setupPrice:
+          type:
+            - number
+            - "null"
+          description: One-time setup price when supplied.
+        currency:
+          type:
+            - string
+            - "null"
+          description: Currency for the prices, when supplied.
+        billedBy:
+          type: string
+          description: Party that bills for the number.
+          enum:
+            - carrier
+            - vora
+        capabilities:
+          description: Additional information supplied by the provider, when available.
+        requirementsKnown:
+          type: boolean
+          description: Whether number eligibility requirements are known.
+      required:
+        - phoneNumber
+        - provider
+        - connectionId
+        - billedBy
+    ProvisionedPhoneNumber:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Vora number ID used for assignment and release.
+        e164Format:
+          type: string
+          description: Purchased number in E.164 format.
+        countryCode:
+          type: string
+        numberType:
+          type: string
+        status:
+          type: string
+        agentId:
+          type:
+            - string
+            - "null"
+          description: Assigned assistant ID, when set.
+        connectionId:
+          type:
+            - string
+            - "null"
+          description: Telephony connection ID, when set.
+        provider:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+        - e164Format
+        - status
+    PhoneNumberRelease:
+      type: object
+      properties:
+        object:
+          type: string
+          const: phone_number
+        id:
+          type: string
+        released:
+          type: boolean
+          const: true
+      required:
+        - object
+        - id
+        - released
+    AssistantDeletion:
+      type: object
+      properties:
+        object:
+          type: string
+          const: assistant
+        id:
+          type: string
+        deleted:
+          type: boolean
+          const: true
+      required:
+        - object
+        - id
+        - deleted
+    ToolDeletion:
+      type: object
+      properties:
+        object:
+          type: string
+          const: tool
+        id:
+          type: string
+        deleted:
+          type: boolean
+          const: true
+      required:
+        - object
+        - id
+        - deleted
+    KnowledgeBaseCreate:
+      type: object
+      properties:
+        assistant_id:
+          type: string
+          description: Assistant to attach the knowledge base to.
+          minLength: 1
+        name:
+          type: string
+          description: Name of the knowledge base.
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          description: Optional description.
+          maxLength: 2000
+      required:
+        - assistant_id
+        - name
+    KnowledgeFileCreate:
+      type: object
+      properties:
+        filename:
+          type: string
+          description: File name to show in the knowledge base.
+          minLength: 1
+          maxLength: 300
+        content:
+          type: string
+          description: Text extracted from your source document.
+          minLength: 1
+        source_url:
+          type: string
+          description: Original source URL for reference.
+          format: uri
+        file_type:
+          type: string
+          description: MIME type associated with the source document.
+          maxLength: 100
+          default: text/plain
+      required:
+        - filename
+        - content
+    KnowledgeFile:
+      type: object
+      properties:
+        object:
+          type: string
+          const: file
+        id:
+          type: string
+        filename:
+          type: string
+        file_type:
+          type: string
+        status:
+          type: string
+        chunk_count:
+          type: integer
+        source_url:
+          type:
+            - string
+            - "null"
+        created:
+          type: string
+          format: date-time
+      required:
+        - object
+        - id
+        - filename
+        - file_type
+        - status
+        - chunk_count
+        - source_url
+        - created
+    ProcessedKnowledgeFile:
+      type: object
+      properties:
+        object:
+          type: string
+          const: file
+        id:
+          type: string
+        filename:
+          type: string
+        status:
+          type: string
+          const: PROCESSED
+        chunk_count:
+          type: integer
+        embedding_count:
+          type: integer
+        total_tokens:
+          type: integer
+      required:
+        - object
+        - id
+        - filename
+        - status
+        - chunk_count
+        - embedding_count
+        - total_tokens
+  responses:
+    InvalidRequest:
+      description: A request parameter or the request body is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: The API key is missing, invalid, expired, or revoked.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: The key lacks the required scope or the account cannot perform this action.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: The requested resource is unavailable to this credential.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    IdempotencyConflict:
+      description: The same Idempotency-Key is already in progress or was used with a different body.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    WriteConflict:
+      description: The write conflicts with the current resource state.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    RateLimited:
+      description: The API key exceeded its request limit.
+      headers:
+        RateLimit-Limit:
+          description: Request allowance for this API key per window.
+          schema:
+            type: integer
+        RateLimit-Remaining:
+          description: Requests remaining in the current window.
+          schema:
+            type: integer
+        RateLimit-Reset:
+          description: Seconds remaining until the current window resets.
+          schema:
+            type: integer
+        Retry-After:
+          description: Seconds to wait, when the server supplies an interval.
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalServerError:
+      description: An unexpected error prevented the request from completing.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    UpstreamUnavailable:
+      description: A dependency such as the telephony provider or knowledge store is unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    AuthenticationUnavailable:
+      description: Authentication is temporarily unavailable.
+      headers:
+        Retry-After:
+          description: Seconds to wait, when the server supplies an interval.
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Client-generated key for retries of the same POST. Reuse it with the same API key, path, and JSON body.
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 255
