@@ -1,0 +1,30 @@
+---
+title: "Prepare Sites pages, funnels and forms"
+description: "Preview a page, check a funnel's publishing requirements and trace a form submission to CRM."
+audience: customer
+keywords: ["sites", "landing page", "funnel", "hosted form", "page preview", "form submissions", "publish", "scored survey", "survey band"]
+---
+
+This guide applies when your workspace offers **Sites**. Choose **Pages**, **Funnels** or **Forms** for the asset you want to prepare. If Vora shows an availability notice, check your workspace and access before trying to build an asset.
+
+## Preview a page
+
+1. On **Pages**, choose **New page** or open a draft. Set the title and page address, then add and organize the content blocks in the builder.
+2. Save and select **Preview** to check the page in a visitor-sized view. Review links and visible form fields where present.
+3. If you are ready and have permission to publish, use **Review & publish**. Open the returned link in a separate visitor window to confirm the live version appears. If the builder shows **Review & update**, review the pending changes before updating the live page.
+
+## Check a funnel
+
+Open **Funnels** and select a draft or choose **New funnel**. Choose the existing page for the entry step and inspect the **Steps preview**. Review the publishing checklist. The public path currently supports a single entry page. Extra steps and transitions can be edited in a draft, and the publication checks can require you to remove them before publishing.
+
+## Trace a form entry
+
+1. In **Forms**, open the form or choose **New form**. Review its fields and validation. If the builder offers **Review & turn on**, check the summary first.
+2. Send an approved test submission through the resulting form URL. Go back to **Forms** and choose **View submissions** on the form's row.
+3. Open the submission and check its **Received** time and captured fields. Personal fields can appear as **Hidden at capture**. In [CRM → Contacts](/product/crm/contacts), search by the test email or phone to check the corresponding customer record.
+
+Use [Capture a lead and find it in CRM](/guides/form-to-crm) to check the linked contact and any workflow run.
+
+## Score a survey
+
+In the form settings, choose **Survey (scored)**. Assign points to fields or answer choices, then set **Survey bands** with a label and minimum score for each band. Start the lowest band at zero. A submission is scored from the visible fields and selected answers. The highest band whose minimum the score meets supplies the result. To use that result in an available [Form submitted workflow](/guides/workflow-across-apps), check the score and band in a test run before depending on them.

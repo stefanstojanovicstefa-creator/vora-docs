@@ -1,0 +1,17 @@
+---
+title: "Review webhook event notifications"
+description: "Find saved subscriptions and distinguish an agent delivery from a workspace log entry."
+audience: developer
+keywords: ["webhooks", "event notifications", "delivery log", "webhook status", "webhook subscription", "response status"]
+---
+
+If your workspace offers a **Developer** view in Integrations, open **Event notifications**. Choose the workspace and relevant agent before inspecting a subscription. A subscription lists the configured destination, events and enabled state where you have access.
+
+1. Select the subscription that corresponds to your event and destination. Inspect the agent deliveries for that subscription.
+2. Find the matching event and time. Check the status and response code when returned. Workspace-level webhook logs can include records from other sources, so compare the source before interpreting a delivery as the selected agent's result.
+3. Use the log to diagnose which attempt needs attention. If the screen only presents records, look for the owning integration's configuration or ask the workspace administrator. Saving a subscription, sending a sample and retrying a delivery are separate actions.
+4. For a supported delivery test, check the approved receiving endpoint for the event you expected. When contacting [Support](/help/contact), share a redacted event and delivery reference and keep signing secrets and private payloads out of the ticket.
+
+See [Integrations](/product/integrations/index) for connection status and [Vora API](/developers/first-api-request) for requests your app sends to Vora.
+
+See [Connect an external app to Vora](/developers/connect-an-external-app) for the difference between an event notification, an in-app workflow trigger and a public API request.

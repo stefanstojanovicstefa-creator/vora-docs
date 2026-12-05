@@ -1,0 +1,41 @@
+---
+title: "Credits"
+description: "Understand usage, recurring capacity charges and the credit wallet."
+audience: customer
+---
+
+import { UNIT_PRICES } from "/snippets/pricing.mdx";
+
+Vora meters usage in credits. **1 credit = $0.01.** Open billing in the workspace where the usage occurred to check the wallet and its transactions.
+
+## What each action costs
+
+<table>
+  <thead>
+    <tr><th>Action</th><th>Cost</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.map((u) => (
+      <tr key={u.item}>
+        <td>{u.item}</td>
+        <td>{u.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Read a charge
+
+- **Voice and chat.** AI minutes and answers are metered usage. The applicable rate can depend on the model and billing configuration.
+- **Phone numbers and concurrent lines.** Number rental and extra concurrent lines are recurring capacity items. An inbound carrier allowance is separate from AI conversation usage. Check the quote before renting a number.
+- **Knowledge base.** Stored content can incur a storage charge separately from the work to process a document.
+- **Lead Finder.** Lead discovery and optional lookups are separate operations. Deep enrichment is charged on a successful result. Check the [Lead Finder guide](/guides/find-leads) for the operation you ran.
+
+## How your wallet is filled
+
+- With pay-as-you-go, top up your wallet and spend the balance as you use Vora.
+- A subscription can include a monthly allocation. See [Plans](/pricing/plans) for the options.
+
+<Tip>
+  To model a month of usage, see [Estimate your spend](/pricing/estimate).
+</Tip>

@@ -1,0 +1,44 @@
+---
+title: "Reuse a flow with subgraphs"
+description: "Create a reusable flow, map its inputs and outputs, and select a saved revision in Flow Studio."
+audience: customer
+keywords: ["subgraph", "reusable flow", "call subgraph", "flow studio", "version pin", "input bindings", "graph input", "graph output"]
+---
+
+A subgraph is a reusable set of steps. A caller supplies input fields, waits for the result, then continues with the returned values. Use this guide where your workspace offers **Subgraphs** and **Call Subgraph** in Flow Studio. The available entry point depends on the workspace and editor.
+
+## Create a subgraph
+
+1. Open **Subgraphs** and select **New subgraph**. Give it a name and a short description of the result it returns.
+2. Set **Input schema (JSON)** and **Output schema (JSON)**. Declare each field name and type in its schema. Use a string for values collected as chat text, such as a reference number entered by a visitor.
+3. In **Flow**, connect exactly one **Graph Input** to the steps that run, and end each result path at a **Graph Output**. Configure **Inputs** and **Outputs** on those nodes to match the schemas. In **Outputs**, use `fromVar` when an output field should read from a differently named flow variable.
+4. Check **Enabled**, then choose **Create subgraph** or **Save changes**. Reopen it and check its saved **Revisions** before adding it to a caller.
+
+### Try a subgraph that echoes one field
+
+Paste this schema into both schema fields.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "reference": { "type": "string" }
+  },
+  "required": ["reference"]
+}
+```
+
+For **Graph Input**, set **Inputs** to `[{"name":"reference","type":"string","required":true}]`. For **Graph Output**, set **Outputs** to `[{"name":"reference","fromVar":"reference"}]`. Connect the two nodes. Call the saved subgraph with sample text such as `A-123` and check that its output contains the same reference.
+
+## Call a saved revision
+
+1. In a supported chatbot flow in **Flow Studio**, add **Call Subgraph** and choose the saved subgraph. In **Version**, choose a specific **Revision** to keep that version pinned, or choose **Latest** to use the current revision when a new conversation reaches it.
+2. In **Inputs**, enter the name of the caller's flow variable for each field. For the test above, map `reference` to the variable that holds your sample text. Set **Output variable** to the variable the caller will use for the result, such as `result`.
+3. Set an **Error preset reply** if the caller should explain a failure. Save the calling flow and run a [chatbot test](/product/chatbot/test-and-maintain). Check both the caller's next step and the result it uses.
+4. After saving a new subgraph revision, start a fresh test conversation. A conversation uses one revision of each subgraph. A nested call pinned to a different revision of the same subgraph can stop with the error reply.
+
+Use the corresponding subgraph action in [Workflows](/guides/workflow-across-apps) where offered. Check the parent run and its result before depending on the action in a live workflow.
+
+## Make the subgraph available as a tool
+
+Where your workspace offers **Publish as MCP tool**, give the tool a name and save. This exposes the subgraph through the workspace's published subgraph catalog. Check discovery and a test result with the client authorized for that catalog. Use [outside assistant access](/developers/assistant-access) to check an existing grant when the connection uses Vora sign-in.

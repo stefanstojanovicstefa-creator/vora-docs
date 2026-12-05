@@ -1,0 +1,17 @@
+---
+title: "Inspect and test a custom function"
+description: "Find a function, check its inputs, read its active version and see which agents use it."
+audience: customer
+keywords: ["custom function", "tool", "parameters", "used by", "version", "function tester", "agent action"]
+---
+
+A custom function gives an agent an action to take during a conversation. Open **Voice AI → Functions** or follow the function from an agent editor that exposes it. Choose the workspace that owns the function.
+
+1. Open the function. Under **About** or **Define**, inspect its purpose, expected inputs and any required fields. Under **Access**, check how it is allowed to run.
+2. Use **Used by** to review reported attachments. Check the specific agent's actions to confirm whether that agent uses the function. A partial list can omit other attachments.
+3. If you have an editable draft, change its inputs and save using the editor's available controls. Where the tester offers execution, supply dummy values and use a test endpoint or a harmless lookup. Compare the response with the fields the agent expects. A local input preview only checks the definition.
+4. If your editor offers publish, check the version that becomes active. In the agent editor, check the selected attachment and run a separate test conversation that should call it. Inspect the action result before relying on it.
+
+Keep provider secrets in [credentials](/developers/credentials). For chatbot testing, use [Test and maintain a chatbot](/product/chatbot/test-and-maintain). Developers can find the maintained tools resource in the [Vora API reference](/developers/first-api-request).
+
+Use [Connect an external app to Vora](/developers/connect-an-external-app) to decide whether you need an agent function, a workflow connector or the public API.

@@ -1,0 +1,60 @@
+---
+title: "Phone Numbers"
+description: "Choose an owned number, review a rental quote, or route calls through your carrier’s SIP trunk."
+audience: customer
+---
+
+import { UNIT_PRICES } from '/snippets/pricing.mdx';
+
+Open **Voice AI → Phone numbers** in the workspace where the agent will take calls. Start with your owned numbers. If you already have one with the right capabilities, you can assign it without renting another.
+
+## Get a number
+
+<Steps>
+  <Step title="Choose a number">
+    To rent a number, use the signed-in organization workspace. Open the purchase flow and choose from the available inventory for your location and intended use.
+  </Step>
+  <Step title="Review the quote">
+    Check the number, workspace and recurring charge. Confirm the purchase only when those details are correct. Wait for the number to appear in your owned list.
+  </Step>
+  <Step title="Assign the answering agent">
+    For an inbound number, choose the voice agent that should answer. Reopen the number to check the saved assignment, then place a test call.
+  </Step>
+</Steps>
+
+## Rental and usage
+
+Number rental is a recurring charge. An inbound carrier allowance and the AI minutes your agent uses are separate items. Check the number quote and the usage details for your workspace. Outbound calling also depends on the number’s capabilities.
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.filter((row) => row.item.startsWith("Voice minute")).map((row) => (
+      <tr key={row.item}>
+        <td>{row.item}</td>
+        <td>{row.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+See [Pricing and credits](/pricing/index) for wallet and usage details.
+
+## Bring your own number
+
+If your carrier supports SIP trunking, use the SIP trunk setup for your workspace and configure the route at your carrier. Confirm the intended number and agent with a test call. If you cannot access trunk setup, [contact support](/help/contact) with your carrier and intended use.
+
+## What you can do with a number
+
+<CardGroup cols={2}>
+  <Card title="Answer inbound" icon="phone-arrow-down-left" href="/product/agents/index">
+    Route callers straight to a voice agent that handles the whole conversation.
+  </Card>
+  <Card title="Connect a number" icon="phone" href="/guides/connect-a-number">
+    Follow the assignment and test-call steps.
+  </Card>
+</CardGroup>
+
+After assigning the number, [route and review an approved test call](/guides/voice-call-to-follow-up).

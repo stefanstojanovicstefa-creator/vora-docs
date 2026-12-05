@@ -1,0 +1,35 @@
+---
+title: "Connect an external app to Vora"
+description: "Choose among the public REST API, connectors, agent functions, event notifications and connected-assistant access."
+audience: developer
+keywords: ["external app", "Vora REST API resources", "webhook", "connector", "agent function", "outside assistants", "tool permissions", "private connector", "OpenAPI JSON"]
+---
+
+Choose the interface based on which system starts the work.
+
+| What starts the action | Where to configure or inspect it | How to verify it |
+| --- | --- | --- |
+| Your service sends a request to Vora | Use the [public Vora API](/developers/first-api-request) with a scoped Vora API key. | Start with a read and check which records the authenticated account can see. |
+| A workflow needs to use a provider account | Connect the app under [Integrations](/product/integrations/index) and select that connection in the workflow step. | Check the step in [Run history](/product/workflows/run-history) and verify the receiving system's result. |
+| An agent calls your tool during a conversation | Set up a [custom function](/product/agents/functions) and check the attachment on the intended agent. | Compare a supported test response with the action result shown in the test conversation. |
+| A Vora event should reach your service | Review an existing subscription in [Event notifications](/developers/event-notifications) when available. | Match its delivery log with the event your approved receiving endpoint records. |
+| An assistant already has access to Vora | Look under **Integrations → Developer → Outside assistants** if available. Follow **App access** for the access controls your role can use. | Inspect the stored grant, scopes and last use when shown. Verify what the assistant can do in the intended workspace. [Manage outside assistant access](/developers/assistant-access). |
+
+## Use a private OpenAPI connector or tool
+
+1. In an eligible workspace, open **Integrations → Developer → Make a connector**. Paste an OpenAPI document in JSON, without credentials, and select **Read it** to inspect the operations it defines.
+2. To save a private connector draft, choose **Build a connector** and review the confirmation. To save a tool from selected operations, enter the **Tool name**, select the operations you want and use the available install action.
+3. Check the resulting connector or tool in the owning workspace. For an existing connector version, use the available structure check and review the findings.
+4. Complete the [provider connection](/product/integrations/index) if the destination needs one. Select the intended tool or connector where your agent or workflow offers it, then check an approved read-only test and its result.
+
+## Public API resources and their product views
+
+| Resource | Find the corresponding work in Vora |
+| --- | --- |
+| **Assistants** | Voice AI or Chatbots. Use the assistant ID returned by the public API to identify the record in later requests. |
+| **Calls** | **Voice AI → Calls**. A call ID can identify its details and available transcript, recordings or analytics in the API. |
+| **Phone numbers** | **Voice AI → Phone numbers**. Check the number's assignment before making an approved test call. |
+| **Knowledge bases** | An agent's Knowledge area. The API distinguishes the base from its files and accepts already extracted text for its file-ingestion operation. |
+| **Tools** | The agent's function or action setup. The public tools resource uses the assistant ID and the requested tool's ID where applicable. |
+
+Use the maintained [API reference](https://api.voicevora.com/v1/docs) for exact request fields, scopes, errors and supported operations. Use this reference for public v1 requests. If your account has an SDK for Vora’s Agent API, use the distribution and endpoint details provided with that SDK. Keep Vora API keys and [provider credentials](/developers/credentials) in their respective stores. Test each connection with the permissions and environment it will actually use.

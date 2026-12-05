@@ -1,0 +1,92 @@
+---
+title: "Configure an Agent"
+description: "Shape your agent's personality, greeting, language, voice, knowledge, and actions so it sounds like your business and gets things done."
+audience: customer
+keywords: ["configure agent", "personality", "greeting", "language", "voice", "actions", "agent settings"]
+---
+
+Configuration is where an agent becomes *yours*. Every setting here applies to the same agent whether it runs on the phone or on your website. Work top to bottom, then [test](/product/agents/test) and come back — good agents are tuned, not written once.
+
+## Personality & instructions
+
+The instructions define the agent's role, tone, and rules. Describe who the agent is, how it should speak, what it should always do, and what it should never do.
+
+<Tip>
+  Be concrete. "Warm, upbeat, and brief. Always confirm the caller's name and phone number before booking. Never quote a price you can't find in the knowledge base." beats "be friendly and helpful."
+</Tip>
+
+## Greeting
+
+The greeting is the first thing a caller or visitor hears. Keep it short, on-brand, and clear about what the agent can help with. A strong greeting sets expectations and reduces confusion for the rest of the conversation.
+
+## Language
+
+In the voice agent’s settings, check the listening language and choose a voice suited to your callers. If you intend to support more than one language, test each one with your greeting and a question answered by the agent’s knowledge base.
+
+<Note>
+  Chatbot and widget language settings apply to those surfaces. Review the listening language on the voice agent itself.
+</Note>
+
+## Voice
+
+Open **Voice AI → Voices** to browse voices available to the workspace. Filter by provider and language, then play a sample when one is available. With the voice selected, choose **Use on agent**, check the target agent and save. Run a spoken test with your greeting. The agent’s listening language is a separate setting.
+
+Choose how your agent sounds. Vora offers a large catalog of voices, and you select by the qualities that matter to you rather than by any underlying technology:
+
+<CardGroup cols={2}>
+  <Card title="Language coverage" icon="globe">
+    Pick a voice that sounds natural in the languages your callers speak.
+  </Card>
+  <Card title="Style & tone" icon="masks-theater">
+    Match the persona — calm and professional, warm and casual, energetic and upbeat.
+  </Card>
+  <Card title="Gender & character" icon="user">
+    Choose a voice identity that fits your brand.
+  </Card>
+  <Card title="Responsiveness" icon="gauge-high">
+    Voices are tuned for low-latency, real-time phone conversation.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Preview a few voices out loud before committing. A voice that reads well on paper can feel different in a live call.
+</Tip>
+
+## Knowledge
+
+Attach a [knowledge base](/product/knowledge-base/index) so the agent answers from your real content — hours, policies, pricing narrative, product details, FAQs. This is what keeps answers accurate and stops the agent from making things up. You can grow the knowledge base at any time by [adding documents](/product/knowledge-base/documents) and [URLs](/product/knowledge-base/urls).
+
+## Actions
+
+Actions let the agent *do* things during a conversation, not just talk. You add actions by the outcome you want; Vora handles the integration. Common actions include:
+
+<CardGroup cols={2}>
+  <Card title="Book appointments" icon="calendar-check">
+    Check availability and schedule directly into your calendar.
+  </Card>
+  <Card title="Capture & qualify leads" icon="user-plus">
+    Collect caller details and push them into your [CRM](/product/crm/index).
+  </Card>
+  <Card title="Look up records" icon="magnifying-glass">
+    Pull order status, account details, or other data mid-call.
+  </Card>
+  <Card title="Transfer to a human" icon="phone-arrow-right">
+    Warm-transfer to a person when the caller needs one.
+  </Card>
+</CardGroup>
+
+<Note>
+  Actions run as real tool calls during the conversation. Give the agent clear instructions on *when* to use each action so it acts at the right moment.
+</Note>
+
+## Agency prompt templates
+
+If your agency workspace has **Voice AI → Prompt templates** enabled, you can save reusable instructions there. Select the templates and the intended client workspace before applying them. Applying to existing agents is a separate option and is off by default. Check the result for the intended client, then test one affected agent. If the page shows the feature is unavailable, configure the individual agent’s instructions instead.
+
+## Guardrails & fallback
+
+Tell the agent what to do when it is unsure. For example, offer to take a message, capture a callback number or transfer to a person.
+
+Once configuration feels right, move on to [Test](/product/agents/test).
+
+If the agent already has a client brand, open **About** to check its linked business details. [Review a Brands website analysis](/product/brands/index).

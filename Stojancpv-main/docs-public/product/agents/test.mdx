@@ -1,0 +1,61 @@
+---
+title: "Test an Agent"
+description: "Talk to your agent from the dashboard before it goes live — check its greeting, language, grounded answers, and actions, then refine."
+audience: customer
+keywords: ["test agent", "preview", "try agent", "test call", "qa agent"]
+---
+
+Before an agent goes live, talk to it. Testing from the dashboard is the fastest way to catch a wrong greeting, a missing fact, or an action that fires at the wrong time — all while nobody real is on the line.
+
+## How to test
+
+<Steps>
+  <Step title="Open your agent">
+    Open the saved voice agent’s test view. Start a browser conversation and allow microphone access when prompted.
+  </Step>
+  <Step title="Have a real conversation">
+    Ask the things your actual callers will ask. Interrupt it. Switch languages. Try an edge case or two.
+  </Step>
+  <Step title="Refine and repeat">
+    When something is off, adjust it in [Configure](/product/agents/configure) and test again. Expect a few passes.
+  </Step>
+</Steps>
+
+## Test one answer or run a saved suite
+
+For a quick text check, use **Try it → Type** in the agent editor. Use **Talk** to check the greeting, pronunciation and turn-taking with a microphone.
+
+For repeatable checks, open **Voice AI → Test studio** and find the agent and its saved suite. Review the test cases and the agent version before running the suite. Open the run in its history and inspect individual case results. A passing text case checks the recorded answer. Use a spoken test for audio.
+
+After a real call, open **Voice AI → Quality alerts** if it is available to your workspace. Select the agent and compare flagged scores with the configured threshold and available session details. If the view shows missing scores or unavailable telemetry, leave that period unassessed.
+
+<CardGroup cols={2}>
+  <Card title="Greeting & tone" icon="comment">
+    Does the opening sound like your brand, and is it clear what the agent can help with?
+  </Card>
+  <Card title="Grounded answers" icon="book-open">
+    Ask about hours, pricing narrative, and policies. Answers should come from your [knowledge base](/product/knowledge-base/index), not guesses.
+  </Card>
+  <Card title="Language handling" icon="language">
+    Ask a question in the configured listening language. If you expect the agent to handle another language, repeat the test and check the greeting and answer.
+  </Card>
+  <Card title="Actions" icon="bolt">
+    Trigger each [action](/product/agents/configure#actions) — booking, lead capture, lookups, transfers — and confirm it does the right thing at the right time.
+  </Card>
+  <Card title="Interruptions" icon="hand">
+    Talk over the agent. It should stop, listen, and respond naturally.
+  </Card>
+  <Card title="Fallback" icon="shield-halved">
+    Ask something it can't answer. It should fall back gracefully — take a message or offer a transfer.
+  </Card>
+</CardGroup>
+
+<Warning>
+  If the agent invents a fact or gives an answer you can't find in your content, add that information to the [knowledge base](/product/knowledge-base/documents) rather than only patching the prompt. Grounding is what keeps answers accurate as your business changes.
+</Warning>
+
+<Tip>
+  Test the way your hardest caller would — impatient, off-script, switching topics. An agent that handles that handles everyone.
+</Tip>
+
+When the agent handles your common conversations cleanly, it is ready to [Deploy](/product/agents/deploy).

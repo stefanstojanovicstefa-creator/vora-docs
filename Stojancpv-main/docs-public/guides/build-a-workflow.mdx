@@ -1,0 +1,59 @@
+---
+title: "Build a workflow"
+description: "Automate repetitive work with Vora Workflows — connect a trigger to a chain of actions so the busywork runs itself."
+audience: customer
+---
+
+Use this example to send an acknowledgement when someone submits a form. You’ll need a form, a sending account and an email address you control for the test.
+
+
+## Build it
+
+<Steps>
+  <Step title="Create a workflow">
+    Open [Workflows](/product/workflows/index), create a workflow and name it **Acknowledge a form submission**.
+  </Step>
+
+  <Step title="Pick a trigger">
+    In the event trigger picker, choose **Form submitted**. Check which form submissions should start this workflow.
+  </Step>
+
+  <Step title="Add your first action">
+    Choose **Send Email**. Select a configured sender and use the form’s email field for the recipient. Enter the subject and a short acknowledgement.
+  </Step>
+
+  <Step title="Check the recipient mapping">
+    Review a sample form submission and confirm the chosen field contains an email address. For the test, use an address you control.
+  </Step>
+
+  <Step title="Test with a real run">
+    Use the builder’s test or manual run with your sample data. Open the run history, inspect the trigger and email step, and confirm the acknowledgement reached your test address before enabling customer traffic.
+  </Step>
+
+  <Step title="Turn it on">
+    Save and enable the workflow when the checks pass. Inspect the next matching run in history to confirm the live trigger supplied the expected fields.
+  </Step>
+</Steps>
+
+<Tip>
+  Before enabling an email or SMS action, confirm the recipient agreed to receive that message and the sending connection is ready.
+</Tip>
+
+## Ideas to build next
+
+<CardGroup cols={2}>
+  <Card title="Lead → outreach" icon="bullseye" href="/guides/find-leads">
+    Choose the leads and recipients eligible for a follow-up.
+  </Card>
+  <Card title="Missed call → text back" icon="phone-arrow-down-left" href="/product/phone-numbers/index">
+    Reply by SMS when a call goes unanswered.
+  </Card>
+  <Card title="New deal → task" icon="list-check" href="/product/crm/deals">
+    Assign follow-up when a deal advances.
+  </Card>
+  <Card title="Explore all triggers" icon="diagram-project" href="/product/workflows/index">
+    Find the events and actions available in your builder.
+  </Card>
+</CardGroup>
+
+Try [connecting a supported form event to a CRM action](/guides/workflow-across-apps) and check the result in both tools.

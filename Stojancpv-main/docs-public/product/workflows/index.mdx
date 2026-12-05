@@ -1,0 +1,93 @@
+---
+title: "Workflows"
+description: "Automate repetitive work with a visual builder — triggers, actions, and connectors that link Vora to the tools you already use."
+audience: customer
+---
+
+import { UNIT_PRICES } from '/snippets/pricing.mdx';
+
+Workflows let you automate the busywork between your tools. Build an automation
+once on a visual canvas — a **trigger** starts it, **actions** do the work, and
+**connectors** reach out to other apps — and it runs on its own every time the
+trigger fires.
+
+## The building blocks
+
+<Table>
+  | Piece | What it does |
+  | --- | --- |
+  | **Trigger** | An event such as **Form submitted**, **Call missed** or **CRM contact updated**, or a configured schedule or webhook |
+  | **Action** | A step such as sending an email or SMS, adding a tag or moving a deal to another stage |
+  | **Condition** | Branch the flow — send different follow-ups based on tag, value, or any field |
+  | **Connector** | A link to an outside app so a step can read or write data there |
+</Table>
+
+## Build a workflow
+
+<Steps>
+  <Step title="Pick a trigger">
+    Choose an event offered by the builder, such as **Form submitted**. Use the trigger’s fields when configuring the next step.
+  </Step>
+  <Step title="Add actions">
+    Add an action, such as sending an email. Select the sending account and map the recipient from the trigger data.
+  </Step>
+  <Step title="Branch with conditions">
+    Add a condition when the next step depends on the record, such as whether it has an email address.
+  </Step>
+  <Step title="Test and turn it on">
+    Run a test with sample data, confirm each step behaves, then activate. It now
+    runs automatically.
+  </Step>
+</Steps>
+
+## Connectors
+
+Open the connector picker to see which apps and operations your workspace offers. If the tool needs a connection, set it up in [Integrations](/product/integrations/index). Select the connection the workflow should use and check that it has access to the records required by the step.
+
+<Tip>
+  Native triggers and actions appear in the Vora catalog. Each action lists the inputs you need to supply.
+</Tip>
+
+## What workflows cost
+
+Workflows are billed **per run** — a small, fixed number of credits each time an
+automation executes end to end.
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.filter((row) => row.item === "Workflow run").map((row) => (
+      <tr key={row.item}>
+        <td>{row.item}</td>
+        <td>{row.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  A workflow run and the work it triggers can have separate usage entries. See [Pricing & Credits](/pricing/index).
+</Note>
+
+## Common automations
+
+<CardGroup cols={2}>
+  <Card title="New-lead follow-up" icon="paper-plane">
+    Use a lead event, check for a usable email address and send a follow-up through a connected mailbox.
+  </Card>
+  <Card title="Deal-stage nudge" icon="chart-line">
+    Deal reaches "Proposal" → notify the owner and schedule a reminder.
+  </Card>
+  <Card title="Missed-call rescue" icon="phone">
+    Inbound call goes unanswered → text the caller and create a task.
+  </Card>
+  <Card title="Post-call routing" icon="inbox">
+    Use a call event to notify the teammate responsible for following up.
+  </Card>
+</CardGroup>
+
+After enabling a workflow, open [Run history](/product/workflows/run-history) to see what fired and where to look when a step fails.
+
+For an example that joins a form and CRM, see [Connect a trigger to an action across apps](/guides/workflow-across-apps).

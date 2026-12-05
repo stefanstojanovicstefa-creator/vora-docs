@@ -1,0 +1,54 @@
+---
+title: "Estimate your spend"
+description: "Estimate monthly usage from the applicable rates and compare it with your workspace billing."
+audience: customer
+---
+
+import { UNIT_PRICES } from "/snippets/pricing.mdx";
+
+Estimating your monthly spend on Vora is straightforward, because everything runs on one credit wallet where **1 credit = $0.01**.
+
+## The method
+
+<Steps>
+  <Step title="List your monthly usage">
+    Estimate how much of each action you expect in a month — voice minutes, chat answers, workflow runs, leads, and knowledge base documents.
+  </Step>
+  <Step title="Multiply by the per-unit rate">
+    Multiply each quantity by its applicable rate to get credits for that line.
+  </Step>
+  <Step title="Add it up, then divide by 100">
+    Sum the lines for your total credits. Divide credits by 100 to get dollars (since 1 credit = $0.01).
+  </Step>
+  <Step title="Match it to a plan">
+    Compare your monthly credits against the included credits in each [plan](/pricing/plans) to see which bundle fits best.
+  </Step>
+</Steps>
+
+### Per-unit rates
+
+<table>
+  <thead>
+    <tr><th>Action</th><th>Cost</th></tr>
+  </thead>
+  <tbody>
+    {UNIT_PRICES.map((u) => (
+      <tr key={u.item}>
+        <td>{u.item}</td>
+        <td>{u.price}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Confirm voice and chat rates
+
+Confirm the applicable voice and chat rates with Vora billing before estimating those lines. Keep a separate line for recurring capacity, such as number rental or extra concurrent lines.
+
+## Check your estimate
+
+For a scenario with 2,000 voice minutes and 5,000 chat answers, keep a line for each usage type. Add the recurring capacity you expect to use, then compare the result with your workspace’s billing details.
+
+<Tip>
+  If a transaction differs from your estimate, send its reference and the usage period to [Support](/help/contact).
+</Tip>

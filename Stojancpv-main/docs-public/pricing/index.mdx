@@ -1,0 +1,71 @@
+---
+title: "Pricing & Credits"
+description: "Compare Vora’s credit wallet, usage, recurring capacity and plan entitlements."
+audience: customer
+---
+
+import { PLANS } from "/snippets/pricing.mdx";
+
+Vora uses a credit wallet for metered activity such as voice minutes, chat answers, lead discovery and document processing. Billing identifies the operation that used the credits.
+
+**1 credit = $0.01.** Spend credits as you use the platform, and top up or subscribe to keep the wallet full.
+
+## Usage and plans
+
+<CardGroup cols={2}>
+  <Card title="Usage — credits" icon="coins">
+    Check the unit for each operation. Recurring capacity, such as phone-number rental and knowledge-base storage, is separate from conversation usage.
+  </Card>
+  <Card title="Plan — a monthly bundle" icon="layer-group">
+    A plan gives you a block of included credits each month at a better effective rate, plus the business capabilities you need to run and resell.
+  </Card>
+</CardGroup>
+
+## What changes by plan
+
+Plans differ in included credits, capacity and business tools.
+
+- The credits included each month and the available workspace and concurrent-line capacity.
+- **What business capabilities are unlocked** — running under your own brand (white-label), managing client sub-accounts, and reselling Vora to your own customers.
+
+Growth includes full white-label and client workspaces. Agency adds reseller and client rebilling tools. See [Plans](/pricing/plans).
+
+<table>
+  <thead>
+    <tr><th>Plan</th><th>Price</th><th>Included credits</th><th>Best for</th></tr>
+  </thead>
+  <tbody>
+    {PLANS.map((p) => (
+      <tr key={p.plan}>
+        <td>{p.plan}</td>
+        <td>{p.price}</td>
+        <td>{p.credits}</td>
+        <td>{p.for}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<Note>
+  For phone usage, check the number’s recurring rental, inbound allowance and AI minutes separately.
+</Note>
+
+## Keep reading
+
+To find your balance, check a top-up or open an invoice, see [Check your workspace billing](/pricing/workspace-billing).
+
+<CardGroup cols={3}>
+  <Card title="What credits cost" icon="coins" href="/pricing/credits">
+    Understand usage charges and recurring capacity.
+  </Card>
+  <Card title="Compare plans" icon="layer-group" href="/pricing/plans">
+    The four plans in depth and who each one is for.
+  </Card>
+  <Card title="Estimate your spend" icon="calculator" href="/pricing/estimate">
+    Compare worked examples with your expected activity.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Use the billing view in the relevant workspace to compare actual usage with your estimate.
+</Tip>

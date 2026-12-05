@@ -1,0 +1,17 @@
+---
+title: "Review workflow runs and failures"
+description: "Find a workflow run, identify the step that needs attention and verify the outcome of a follow-up."
+audience: customer
+keywords: ["run history", "workflow executions", "needs attention", "replay", "workflow errors", "cancel run", "templates"]
+---
+
+Open **Workflows**. **All workflows**, **Active** and **Needs attention** help you find different workflow states. **Templates** offers starting points. **Run history** shows executions for the selected workspace.
+
+1. Open **Run history** and select the correct workflow, run and period from the available controls.
+2. Inspect the run's status, start time, trigger and step results. If it failed, find the first step that shows an error. Check the input for that step and the [connection](/product/integrations/index) it used.
+3. Fix the configuration through the owning workflow or integration. Use test records to check the change. Review the downstream effects before choosing **Run again** or a replay action where offered. Some history views only let you inspect the record.
+4. If you cancel a run and Vora confirms the cancellation, reopen the run to check its final status. Review steps that already completed before deciding what else to do.
+
+Check the destination system for actions that send messages or create records. For a new workflow, see [Build a workflow](/guides/build-a-workflow).
+
+Use [Connect a trigger to an action across apps](/guides/workflow-across-apps) to check whether an issue begins at the event, the workflow step or the destination.

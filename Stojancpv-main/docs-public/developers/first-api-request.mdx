@@ -1,0 +1,43 @@
+---
+title: "Make your first Vora API request"
+description: "Use a scoped API key to list assistants and interpret a response from the public Vora API."
+audience: developer
+keywords: ["REST API", "OpenAPI", "list assistants", "assistants:read", "pagination", "request id", "curl"]
+---
+
+Use a test account and a [Vora API key](/developers/credentials) with **assistants:read**. Keep the key in an environment variable or secret manager and use it from a terminal or server. The [interactive API reference](https://api.voicevora.com/v1/docs) and [OpenAPI document](https://api.voicevora.com/v1/openapi.json) describe assistants, calls, phone numbers, knowledge bases and tools.
+
+## List up to five assistants
+
+Set `VORA_API_ORIGIN` to the origin of your Vora test environment, without a trailing slash, and `VORA_API_KEY` to the key in that environment. This request reads the assistants visible to the authenticated account.
+
+```bash
+curl --silent --show-error \
+  --header "Authorization: Bearer $VORA_API_KEY" \
+  "$VORA_API_ORIGIN/v1/assistants?limit=5"
+```
+
+A successful request returns HTTP 200. Here is the response for an account with no matching assistants.
+
+```json
+{
+  "object": "list",
+  "data": [],
+  "has_more": false
+}
+```
+
+If `has_more` is true, request the next page with the same limit and an offset advanced by the number of items returned. Use `type=voice` or `type=chat` to filter by assistant type.
+
+## Read an error
+
+| Status | What to check |
+| --- | --- |
+| **400** | Check your filters and pagination parameters against the reference. |
+| **401** | Check the test origin, key status and Bearer header. |
+| **403** | Check whether the key has the scope for this operation. |
+| **429** | Back off before retrying and reduce the request rate. |
+
+The error response includes a code, a message and a request ID. Keep the request ID when you [contact support](/help/contact). Share a redacted request and response and keep the key private.
+
+See [Connect an external app to Vora](/developers/connect-an-external-app) to find the product view for each resource and choose between a request, a function and an event notification.
